@@ -1526,13 +1526,13 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   $('eventsNone').onclick=()=>{document.querySelectorAll('[data-event-choice]').forEach(x=>x.checked=false);eventConfig()};
   function duelOpen(state,t,eligible,forced=null){
     if(!window.NightArcade||!state.types.length&&!forced)return false;
-    if(!state.bag.length)state.bag=eventShuffle(state.types);
-    const type=forced||state.bag.pop();if(!EVENT_KEYS.includes(type))return false;
+    if(!state.bag.length){state.bag=eventShuffle(state.types);if(state.bag.length>1&&state.bag.at(-1)===state.previous){[state.bag[0],state.bag[state.bag.length-1]]=[state.bag[state.bag.length-1],state.bag[0]]}}
+    const type=forced||state.bag.pop();state.previous=type;if(!EVENT_KEYS.includes(type))return false;
     state.seq++;state.round={id:state.seq,type,until:t+DUEL_WINDOW,eligible:new Map(eligible.map(p=>[p.id,p.role])),game:NightArcade.create(type,t)};
     state.last=null;return true;
   }
   function arcadeInput(state,id,roundId,action,t){
-    const r=state.round;if(!r||r.id!==roundId||t>=r.until||!r.eligible.has(id)||!action)return false;
+    const r=state.round;if(!r||r.id!==roundId||t>=r.until||!r.eligible.has(id)||!action||typeof action!=='object')return false;
     const role=r.eligible.get(id);
     return action.kind==='join'?NightArcade.join(r.game,id,role,t):NightArcade.input(r.game,id,role,action,t);
   }
@@ -1541,7 +1541,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     const r=state.round;if(!r)return null;
     const g=r.game,winner=NightArcade.result(g);
     if(winner==='tie'){state.score.hunter++;state.score.runner++}else if(winner!=='none')state.score[winner]+=2;
-    const rewards=[],participants=[...g.joined].filter(([id,role])=>g.rate.has(id)&&(winner==='tie'||winner===role));
+    const rewards=[],participants=[...g.joined].filter(([id,role])=>g.active?.has(id)&&(winner==='tie'||winner===role));
     if(winner!=='none'&&participants.length){const [id,role]=participants[Math.floor(Math.random()*participants.length)];rewards.push(grantArcReward(state,id,role))}
     state.lastAnswers.clear();
     state.last={id:r.id,type:r.type,winner,liveScore:{...g.score},rewards,used:[]};state.round=null;return state.last;
@@ -1836,7 +1836,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     $(prefix+'Question').textContent=question;if($(prefix+'Status').textContent!==status)$(prefix+'Status').textContent=status;
     renderArcBonus(prefix,view,false);arcEventAnnouncement(prefix,view,r,active,false);
     const key=JSON.stringify([r?.id,type,active,canPlay,r?.eligible,arcadeRole(prefix)]);if(duelRendered.get(prefix)===key)return;duelRendered.set(prefix,key);
-    const options=$(prefix+'Options');options.replaceChildren();if(!active)return;
+    const options=$(prefix+'Options');options.classList.add('arc-custom');options.replaceChildren();if(!active)return;
     if(!window.NightArcade){options.textContent='Minispiel konnte nicht geladen werden. Bitte aktualisieren.';return}
     const role=prefix==='duelLab'?(sim.role==='runner'?'runner':'hunter'):myRole();
     NightArcade.mount(options,r,role,action=>onAction(r.id,action),()=>currentLiveRound(prefix),canPlay&&r.eligible);
@@ -1905,7 +1905,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     const r=duelHost.round;NightArcade.tick(r.game,t);
     if(r.game.finished){duelFinish(duelHost);sync();return}
     if(t-liveBroadcastAt<90)return;liveBroadcastAt=t;
-    for(const p of S.players)if(p.id!==S.myId&&!S.offlineSince.has(p.id))sendTo(p.id,{t:'arcade-live',round:liveRound(duelHost,p.id)});
+    for(const p of S.players)if(p.id!==S.myId&&!p.disqualified&&!S.offlineSince.has(p.id))sendTo(p.id,{t:'arcade-live',round:liveRound(duelHost,p.id)});
   },50);
   function duelLabShow(){if(!lab.active)return;const id='lab-'+(sim.role==='runner'?'runner':'hunter');duelRender('duelLab',duelPublic(duelLab,id),Date.now(),(round,action)=>{arcadeInput(duelLab,id,round,action,Date.now());duelLabShow()},true,false)}
   $('duelLabStart').onclick=()=>{if(!lab.active)return;duelOpen(duelLab,Date.now(),[{id:'lab-hunter',role:'hunter'},{id:'lab-runner',role:'runner'}],$('duelLabType').value);duelLabShow()};
