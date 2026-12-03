@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.3.0/dist/maplibre-gl.css">
   <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./night-arcade.js"></script>
+  <style>.na-game{width:100%;grid-column:1/-1;min-width:0;display:grid;gap:10px;text-align:center}.na-desc{font-size:13px;margin:0;color:var(--muted);line-height:1.45}.na-hud{font-weight:850;font-variant-numeric:tabular-nums;color:#9af2bb;background:#162337;border-radius:12px;padding:8px;font-size:13px}.na-canvas{display:block;width:100%;max-width:480px;aspect-ratio:9/7;height:auto;margin:auto;border:1px solid #65b3ff66;border-radius:14px;touch-action:none;box-shadow:0 0 22px #65b3ff20}.na-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.na-actions .btn{min-width:52px;min-height:44px}.na-game .primary{width:100%}.na-game a{color:inherit;text-decoration:underline;font-size:12px}</style>
   <style>
     :root{color-scheme:dark;--bg:#080a0f;--fg:#f5f6fb;--muted:#9398a7;--line:rgba(255,255,255,.105);--glass:rgba(26,29,38,.88);--blue:#65b3ff;--orange:#ffa45b;--green:#9af2bb;--red:#ff727f;--radius:27px}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:600}body{overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid #afd5ff;outline-offset:3px}
@@ -655,7 +657,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     </div>
     <div id="guestLobby" class="panel mt hidden"><h3 class="panel-title" id="guestTitle">Dein Team</h3><p class="sub" id="guestHint" role="status"></p><button id="guestGps" type="button" class="btn blue mt" hidden>GPS für die Runde aktivieren</button></div>
     <div class="panel mt" id="hostSetup">
-      <div class="panel-title">Spielregeln</div><div class="sub">Nur der Host kann diese Einstellungen vor dem Start ändern.</div><details class="ns-event-config rules-details"><summary>Night Arcade einstellen <span class="pill" id="eventCount">10 / 10</span></summary><label class="consent"><input type="checkbox" id="duelEnabled" checked><span><strong>Zwischenevents aktivieren</strong> · alle Spiele freiwillig, ohne Einsatz oder Echtgeld.</span></label><div id="eventChoices" class="ns-event-choices"><label class="ns-event-choice"><input type="checkbox" data-event-choice="mind" checked><span><strong>Mind Clash</strong><small>Kopfrechnen und Zahlenfolgen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="roulette" checked><span><strong>Night Roulette</strong><small>Europäisches Roulette-Rad mit 37 Zahlen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="dice" checked><span><strong>Dice Clash</strong><small>Würfelseite wählen und animiert würfeln</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="slots" checked><span><strong>Lucky Reels</strong><small>Drei unabhängig rollende Symbolwalzen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="cards" checked><span><strong>Card Flip</strong><small>Kartenzeichen vorhersagen · animiertes Aufdecken</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="code" checked><span><strong>Code Breaker</strong><small>Zahlencode entschlüsseln</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="symbols" checked><span><strong>Symbol Rush</strong><small>Muster vervollständigen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="words" checked><span><strong>Word Scramble</strong><small>Wörter rückwärts erkennen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="odd" checked><span><strong>Odd One Out</strong><small>Unpassenden Begriff finden</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="memory" checked><span><strong>Memory Vault</strong><small>Symbolfolge merken und wiedererkennen</small></span></label></div><div class="two mt"><button type="button" class="btn tiny" id="eventsAll">Alle auswählen</button><button type="button" class="btn tiny" id="eventsNone">Alle abwählen</button></div><label class="label" for="eventInterval">Abstand zwischen Events</label><select class="field" id="eventInterval"><option value="3">3 Minuten</option><option value="5" selected>5 Minuten</option><option value="8">8 Minuten</option><option value="10">10 Minuten</option></select><p class="micro">Erstes Event nach 3 Minuten, danach im gewählten Abstand. Alle aktivierten Spiele kommen in zufälliger Reihenfolge, bevor sich ein Typ wiederholt.</p></details>
+      <div class="panel-title">Spielregeln</div><div class="sub">Nur der Host kann diese Einstellungen vor dem Start ändern.</div><details class="ns-event-config rules-details"><summary>Night Arcade einstellen <span class="pill" id="eventCount">10 / 10</span></summary><label class="consent"><input type="checkbox" id="duelEnabled" checked><span><strong>Zwischenevents aktivieren</strong> · alle Spiele freiwillig, ohne Einsatz oder Echtgeld.</span></label><div id="eventChoices" class="ns-event-choices"><label class="ns-event-choice"><input type="checkbox" data-event-choice="hockey" checked><span><strong>Neon Air Hockey</strong><small>Puck ins gegnerische Tor spielen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="pong" checked><span><strong>Pulse Pong</strong><small>Ball am gegnerischen Schläger vorbeispielen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="football" checked><span><strong>Street Football</strong><small>Live-Fußballduell auf einem Spielfeld</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="glutball" checked><span><strong>Glutball Live</strong><small>Kugeln mit Zugbewegung und HP gegeneinander spielen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="breakout" checked><span><strong>Laser Breakout</strong><small>Wer zerstört die meisten Blöcke?</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="snake" checked><span><strong>Cyber Snake</strong><small>Zwei Schlangen auf demselben Spielfeld</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="racer" checked><span><strong>Night Racer</strong><small>Paralleles Rennen mit gleichen Hindernissen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="target" checked><span><strong>Target Rush</strong><small>Wettkampf um gemeinsame bewegliche Ziele</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="rhythm" checked><span><strong>Beat Sync</strong><small>Synchroner Timing-Wettkampf</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="pairs" checked><span><strong>Holo Pairs</strong><small>Abwechselnd Paare auf einem gemeinsamen Brett finden</small></span></label></div><div class="two mt"><button type="button" class="btn tiny" id="eventsAll">Alle auswählen</button><button type="button" class="btn tiny" id="eventsNone">Alle abwählen</button></div><label class="label" for="eventInterval">Abstand zwischen Events</label><select class="field" id="eventInterval"><option value="3">3 Minuten</option><option value="5" selected>5 Minuten</option><option value="8">8 Minuten</option><option value="10">10 Minuten</option></select><p class="micro">Erstes Event nach 3 Minuten, danach im gewählten Abstand. Alle aktivierten Live-Spiele kommen in zufälliger Reihenfolge, bevor sich ein Typ wiederholt. Beide Teams treten auf demselben Spielfeld an.</p></details>
       <div class="area-selector" id="areaSelector">
         <label class="label" style="margin-top:0">Spielgebiet auswählen</label>
         <div class="area-tabs"><button type="button" class="btn selected" id="areaModeRadius">Umkreis</button><button type="button" class="btn" id="areaModeAdmin">Stadt / Stadtteil</button></div>
@@ -758,7 +760,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
 </div>
 <div class="ns-tabs" id="nsTabs"><button class="btn selected" data-tab="lobby">Lobby</button><button class="btn" data-tab="game">Spielablauf</button><button class="btn" data-tab="map">Karte &amp; GPS</button><button class="btn" data-tab="comms">Funk &amp; Netzwerk</button><button class="btn" data-tab="rules">Regeln &amp; Ende</button></div>
 <div id="nsControls" class="lab-grid"></div><div id="nsOptions"></div><div id="nsRoster" class="ns-roster"></div><div class="two mt"><button class="btn primary" id="nsReset">Simulation zurücksetzen</button><button class="btn" id="nsClear">Protokoll leeren</button></div><div class="panel-title mt">Ereignisprotokoll</div><div class="ns-log" id="nsLog" role="log" aria-live="polite"></div></div>
-<div class="panel mt ns-duel" id="duelLabPanel"><div class="ns-duel-head"><div><div class="ns-kicker">NIGHTSHIFT / SIDE QUEST</div><div class="panel-title" id="duelLabTitle">Night Arcade</div></div><span class="pill" id="duelLabClock">BEREIT</span></div><div class="ns-duel-score"><div><small>HUNTER</small><b id="duelLabHunter">0</b></div><span>VS</span><div><small>RUNNER</small><b id="duelLabRunner">0</b></div></div><p class="sub">Freiwilliges Minispiel. Nur im sicheren Stand spielen, niemals beim Laufen oder Fahren. Keine Einsätze, kein Echtgeld. Gewinne persönliche Zufallsvorteile für die Hauptrunde.</p><div class="ns-event-stage" id="duelLabStage" aria-label="Spielanzeige"></div><div class="ns-duel-question" id="duelLabQuestion"></div><div class="ns-duel-options" id="duelLabOptions"></div><p class="sub" id="duelLabStatus" role="status"></p><div id="duelLabBonus" class="arc-bonus-line" hidden></div><div class="lab-grid mt"><label class="label" for="duelLabType">Event auswählen</label><select class="field" id="duelLabType"><option value="mind">Mind Clash</option><option value="roulette">Night Roulette</option><option value="dice">Dice Clash</option><option value="slots">Lucky Reels</option><option value="cards">Card Flip</option><option value="code">Code Breaker</option><option value="symbols">Symbol Rush</option><option value="words">Word Scramble</option><option value="odd">Odd One Out</option><option value="memory">Memory Vault</option></select><button class="btn primary" id="duelLabStart">Event starten</button><button class="btn" id="duelLabOther">Gegenteam antwortet</button><button class="btn" id="duelLabEnd">Duell auswerten</button><button class="btn" id="duelLabReset">Punkte zurücksetzen</button><button type="button" class="btn" id="duelLabReward">Zufallsvorteil testen</button><button type="button" class="btn" id="duelLabPopup">Zwischenevent-Anzeige testen</button><button type="button" class="btn" id="duelLabUsePause">Auszeit-Joker testen</button><button type="button" class="btn" id="duelLabUseShield">Fangschutz testen</button></div></div><div class="panel mt"><div class="ns-kicker">02 / EINZELTESTS</div><div class="panel-title">Effekte schnell finden</div><input class="field ns-search" type="search" id="nsSearch" placeholder="z. B. Radar, Fang, Countdown" aria-label="Einzeltests durchsuchen"><div class="sub" id="nsCount">Alle Einzeltests sichtbar.</div></div>
+<div class="panel mt ns-duel" id="duelLabPanel"><div class="ns-duel-head"><div><div class="ns-kicker">NIGHTSHIFT / SIDE QUEST</div><div class="panel-title" id="duelLabTitle">Night Arcade</div></div><span class="pill" id="duelLabClock">BEREIT</span></div><div class="ns-duel-score"><div><small>HUNTER</small><b id="duelLabHunter">0</b></div><span>VS</span><div><small>RUNNER</small><b id="duelLabRunner">0</b></div></div><p class="sub">Freiwilliges Minispiel. Nur im sicheren Stand spielen, niemals beim Laufen oder Fahren. Keine Einsätze, kein Echtgeld. Gewinne persönliche Zufallsvorteile für die Hauptrunde.</p><div class="ns-event-stage" id="duelLabStage" aria-label="Spielanzeige"></div><div class="ns-duel-question" id="duelLabQuestion"></div><div class="ns-duel-options" id="duelLabOptions"></div><p class="sub" id="duelLabStatus" role="status"></p><div id="duelLabBonus" class="arc-bonus-line" hidden></div><div class="lab-grid mt"><label class="label" for="duelLabType">Event auswählen</label><select class="field" id="duelLabType"><option value="hockey">Neon Air Hockey</option><option value="pong">Pulse Pong</option><option value="football">Street Football</option><option value="glutball">Glutball Live</option><option value="breakout">Laser Breakout</option><option value="snake">Cyber Snake</option><option value="racer">Night Racer</option><option value="target">Target Rush</option><option value="rhythm">Beat Sync</option><option value="pairs">Holo Pairs</option></select><button class="btn primary" id="duelLabStart">Event starten</button><button class="btn" id="duelLabOther">Gegenteam antwortet</button><button class="btn" id="duelLabEnd">Duell auswerten</button><button class="btn" id="duelLabReset">Punkte zurücksetzen</button><button type="button" class="btn" id="duelLabReward">Zufallsvorteil testen</button><button type="button" class="btn" id="duelLabPopup">Zwischenevent-Anzeige testen</button><button type="button" class="btn" id="duelLabUsePause">Auszeit-Joker testen</button><button type="button" class="btn" id="duelLabUseShield">Fangschutz testen</button></div></div><div class="panel mt"><div class="ns-kicker">02 / EINZELTESTS</div><div class="panel-title">Effekte schnell finden</div><input class="field ns-search" type="search" id="nsSearch" placeholder="z. B. Radar, Fang, Countdown" aria-label="Einzeltests durchsuchen"><div class="sub" id="nsCount">Alle Einzeltests sichtbar.</div></div>
 <div class="panel mt"><div class="panel-title">Hunter-Näherungsalarm</div><div class="lab-status"><div id="labMeters" class="lab-distance">AUS</div><strong id="labBpm">0 BPM</strong></div>
       <label class="label" for="labRange">Simulierte Entfernung</label><input class="range" type="range" id="labRange" min="0" max="700" step="1" value="600">
       <div class="lab-grid mt" id="labDistances">
@@ -1487,39 +1489,33 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
 
 
   const DUEL_FIRST=3*60000,DUEL_INTERVAL=5*60000,DUEL_WINDOW=120000;
-  const EVENT_NAMES=Object.freeze({mind:'Mind Clash',roulette:'Night Roulette',dice:'Dice Clash',slots:'Lucky Reels',cards:'Card Flip',code:'Code Breaker',symbols:'Symbol Rush',words:'Word Scramble',odd:'Odd One Out',memory:'Memory Vault'});
+  const EVENT_NAMES=Object.freeze({"hockey":"Neon Air Hockey","pong":"Pulse Pong","football":"Street Football","glutball":"Glutball Live","breakout":"Laser Breakout","snake":"Cyber Snake","racer":"Night Racer","target":"Target Rush","rhythm":"Beat Sync","pairs":"Holo Pairs"});
   const EVENT_KEYS=Object.keys(EVENT_NAMES);
-  const chanceEvents=new Set(['roulette','dice','slots','cards']);
-  const ARCADE_INPUTS=new Set(['mind','code','words','memory']);
+  const chanceEvents=new Set();
+  const ARCADE_INPUTS=new Set();
   const ROULETTE_WHEEL=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
   const ROULETTE_RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
   const rouletteColor=n=>n===0?'Grün':ROULETTE_RED.has(n)?'Rot':'Schwarz';
   function eventShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-  const PERSONAL_REWARDS=Object.freeze([
-    {id:'shield',title:'Fangschutz',description:'Ein bestätigter Spielfang wird einmalig aufgehoben. Danach gilt eine 60-Sekunden-Auszeit ohne Verfolgung.',role:'runner'},
-    {id:'break',title:'Auszeit-Joker',description:'Eine persönliche Spielpause von 60 Sekunden, in der keine Fanganfrage für oder von dir möglich ist.'},
-    {id:'finish',title:'Finalbonus',description:'+2 persönliche Missionspunkte bei regulärem Abschluss der Hauptrunde.'},
-    {id:'objective',title:'Missionsbonus',description:'+3 persönliche Missionspunkte bei erfülltem Hauptziel deiner Rolle.'},
-    {id:'boost',title:'Missions-Boost',description:'+2 persönliche Missionspunkte für die Hauptrundenwertung.'}
-  ]);
+  const PERSONAL_REWARDS=Object.freeze([["Neon-Funke",1],["Power Chip",2],["Night Boost",3],["Arcade-Jackpot",4],["Sternenbonus",5],["Overdrive",6],["Zielgerade",0,1],["Final Spark",0,2],["Schlussspurt",0,3],["Night Finisher",0,4],["Ausdauer-Profi",0,5],["Last Stand",0,6],["Missionsfunke",0,0,1],["Mission Chip",0,0,2],["Zielbonus",0,0,3],["Mission Expert",0,0,4],["Master Plan",0,0,5],["Mission Legend",0,0,6],["Doppelstart",1,1],["Afterglow",2,1],["Final Sprint",1,2],["Combo Night",2,2],["Victory Drive",3,1],["Endgame Pulse",1,3],["Quest Starter",1,0,1],["Mission Drive",2,0,1],["Quest Combo",1,0,2],["Double Impact",2,0,2],["Night Expert",3,0,1],["Objective Pulse",1,0,3],["Auszeit-Joker",0,0,0,"break"],["Reset Chip",1,0,0,"break"],["Cool Down",0,1,0,"break"],["Safe Haven",0,0,1,"break"],["Recharge",1,1,0,"break"],["Role Shield",0,0,0,"role"],["Neon Guard",1,0,0,"role"],["Final Guard",0,1,0,"role"],["Mission Guard",0,0,1,"role"],["Guardian Combo",1,0,1,"role"]].map(([title,points=0,finish=0,objective=0,joker=null],i)=>Object.freeze({id:'perk-'+(i+1),title,points,finish,objective,joker})));
   function newDuelState(){return {enabled:true,types:EVENT_KEYS.slice(),bag:[],interval:DUEL_INTERVAL,next:0,seq:0,score:{hunter:0,runner:0},personal:new Map(),round:null,last:null,lastAnswers:new Map()}}
   function personalPerks(state,id){
     if(!state.personal.has(id))state.personal.set(id,{shield:0,break:0,finish:0,objective:0,points:0,pauseUntil:0});
     return state.personal.get(id);
   }
   function grantArcReward(state,id,role,random=Math.random){
-    const p=personalPerks(state,id),pool=PERSONAL_REWARDS.filter(x=>(!x.role||x.role===role)&&(!(x.id==='shield'||x.id==='break')||!p[x.id]));
-    const reward=pool[Math.floor(random()*pool.length)];
-    if(reward.id==='shield'||reward.id==='break')p[reward.id]=1;
-    if(reward.id==='finish')p.finish+=2;
-    if(reward.id==='objective')p.objective+=3;
-    if(reward.id==='boost')p.points+=2;
-    return {playerId:id,role,id:reward.id,title:reward.title,description:reward.description};
+    const p=personalPerks(state,id),reward=PERSONAL_REWARDS[Math.min(39,Math.max(0,Math.floor(random()*40)))],parts=[];
+    p.points+=reward.points;p.finish+=reward.finish;p.objective+=reward.objective;
+    if(reward.points)parts.push('+'+reward.points+' Missionspunkte sofort');
+    if(reward.finish)parts.push('+'+reward.finish+' Missionspunkte bei regulärem Abschluss');
+    if(reward.objective)parts.push('+'+reward.objective+' Missionspunkte bei erfülltem Hauptziel');
+    if(reward.joker){const key=reward.joker==='role'&&role==='runner'?'shield':'break';p[key]=(p[key]||0)+1;parts.push(key==='shield'?'1 Fangschutz (einmaliger Schutz plus 60 Sekunden Auszeit)':'1 Auszeit-Joker (60 Sekunden ohne Verfolgung)')}
+    return {playerId:id,role,id:reward.id,title:reward.title,description:parts.join(' · ')};
   }
   function usePersonalPause(state,id,t,shield=false){
     const p=personalPerks(state,id),key=shield?'shield':'break';
     if(!p[key]||p.pauseUntil>t)return false;
-    p[key]=0;p.pauseUntil=t+60000;return true;
+    p[key]--;p.pauseUntil=t+60000;return true;
   }
   let duelHost=newDuelState(),duelView=null,duelLab=newDuelState(),duelPending=null;
   const duelRendered=new Map(),eventStageRendered=new Map();
@@ -1528,75 +1524,34 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   $('eventChoices').addEventListener('change',eventConfig);
   $('eventsAll').onclick=()=>{document.querySelectorAll('[data-event-choice]').forEach(x=>x.checked=true);eventConfig()};
   $('eventsNone').onclick=()=>{document.querySelectorAll('[data-event-choice]').forEach(x=>x.checked=false);eventConfig()};
-  function duelQuestion(type,seq=0){
-    const rand=n=>Math.floor(Math.random()*n);
-    let prompt,answer,wrong,stage=[],preview=null;
-    if(type==='roulette')return {prompt:'Wähle Rot, Schwarz oder Grün. Das gemeinsame Rad entscheidet.',choices:['Rot','Schwarz','Grün'],answer:null,stage:[]};
-    if(type==='dice')return {prompt:'Wähle eine Würfelseite. Nach Ablauf wird gemeinsam gewürfelt.',choices:['1','2','3','4','5','6'],answer:null,stage:[]};
-    if(type==='slots')return {prompt:'Wähle ein Symbolpaar oder drei unterschiedliche Symbole.',choices:['★','◆','●','▲','Alle verschieden'],answer:null,stage:[]};
-    if(type==='cards')return {prompt:'Wähle ein Kartenzeichen. Anschließend wird eine gemeinsame Karte aufgedeckt.',choices:['♥','♦','♣','♠'],answer:null,stage:[]};
-    if(type==='memory'){
-      const symbols=['◆','●','▲','■'],pattern=Array.from({length:5},()=>symbols[rand(4)]);preview=pattern.slice();answer=pattern.join(' ');wrong=[];
-      for(let i=0;i<3;i++){const alt=pattern.slice();alt[i]=symbols[(symbols.indexOf(alt[i])+1)%4];wrong.push(alt.join(' '))}
-      prompt='Merke dir die fünf Symbole. Tippe sie danach in der richtigen Reihenfolge ein.';
-    }else if(type==='mind'){
-      const a=2+rand(8),d=2+rand(5);if(seq%2){prompt='Welche Zahl folgt? '+[a,a+d,a+2*d,a+3*d].join(' · ')+' · ?';answer=a+4*d;wrong=[answer-1,answer+1,answer+d]}else{prompt='Wie viel ist '+a+' × '+d+' + 3?';answer=a*d+3;wrong=[answer-2,answer+2,answer+5]}
-    }else if(type==='code'){
-      const a=1+rand(8),b=1+rand(8),c=1+rand(8);prompt='Der Code: erste Ziffer '+a+', zweite Ziffer '+b+', dritte Ziffer '+c+'. Lies den Code in umgekehrter Reihenfolge.';answer=''+c+b+a;wrong=[answer.slice(0,2)+((a+1)%10),answer[0]+((b+1)%10)+answer[2],((c+1)%10)+answer.slice(1)];stage=['⌗','?','⌗'];
-    }else if(type==='symbols'){
-      const symbols=['◆','●','▲','■'],i=rand(4),a=symbols[i],b=symbols[(i+1)%4],c=symbols[(i+2)%4];stage=[a,b,b,c,a,b,b,c,a,b,'?'];prompt='Vervollständige das Muster auf dem Spielbrett.';answer=b;wrong=symbols.filter(x=>x!==answer)
-    }else if(type==='words'){
-      const words=['SIGNAL','MISSION','NACHT','RADAR','TEAM','KARTE','LICHT'],word=words[rand(words.length)],reverse=[...word].reverse().join('');prompt='Setze die Buchstaben rückwärts zusammen: '+word;answer=reverse;stage=eventShuffle([...word]);const candidates=[word,reverse.slice(1)+reverse[0],reverse[0]+reverse.slice(2)+reverse[1],reverse.slice(0,-2)+reverse.at(-1)+reverse.at(-2)];wrong=[...new Set(candidates)].filter(x=>x!==answer).slice(0,3);while(wrong.length<3)wrong.push(reverse+'X'.repeat(wrong.length+1))
-    }else{
-      const groups=[['Apfel','Birne','Kirsche','Karotte'],['Montag','Freitag','Sonntag','Januar'],['Klavier','Geige','Flöte','Pinsel'],['Kupfer','Silber','Gold','Holz'],['Mars','Venus','Jupiter','Mond'],['Rot','Blau','Grün','Dreieck']];const g=groups[rand(groups.length)];prompt='Was gehört nicht zu den anderen?';answer=g[3];wrong=g.slice(0,3)
-    }
-    const choices=eventShuffle([answer,...wrong].map(String));return {prompt,choices,answer:choices.indexOf(String(answer)),stage,preview};
-  }
   function duelOpen(state,t,eligible,forced=null){
-    if(!state.types.length&&!forced)return false;
-    if(!state.bag.length)state.bag=eventShuffle(state.types);
-    const type=forced||state.bag.pop();if(!EVENT_KEYS.includes(type))return false;
-    state.seq++;const q=duelQuestion(type,state.seq);
-    state.round={id:state.seq,type,prompt:q.prompt,choices:q.choices,answer:q.answer,stage:q.stage,preview:q.preview,readyAt:t+(q.preview?15000:0),until:t+DUEL_WINDOW,eligible:new Map(eligible.map(p=>[p.id,p.role])),votes:new Map()};
+    if(!window.NightArcade||!state.types.length&&!forced)return false;
+    if(!state.bag.length){state.bag=eventShuffle(state.types);if(state.bag.length>1&&state.bag.at(-1)===state.previous){[state.bag[0],state.bag[state.bag.length-1]]=[state.bag[state.bag.length-1],state.bag[0]]}}
+    const type=forced||state.bag.pop();state.previous=type;if(!EVENT_KEYS.includes(type))return false;
+    state.seq++;state.round={id:state.seq,type,until:t+DUEL_WINDOW,eligible:new Map(eligible.map(p=>[p.id,p.role])),game:NightArcade.create(type,t)};
     state.last=null;return true;
   }
-  function duelVote(state,id,roundId,choice,t){
-    const r=state.round;if(!r||r.id!==roundId||t<r.readyAt||t>=r.until||!r.eligible.has(id)||r.votes.has(id))return false;
-    if(typeof choice==='string'&&ARCADE_INPUTS.has(r.type)){
-      if(choice.length<1||choice.length>30)return false;
-      const normalized=choice.trim().replace(/\s+/g,r.type==='memory'?' ':'').toUpperCase();
-      if(!normalized||!(/^[0-9]+$/.test(normalized)&&['mind','code'].includes(r.type)||r.type==='words'&&/^[A-Z]+$/.test(normalized)||r.type==='memory'&&/^[◆●▲■]( [◆●▲■]){4}$/.test(normalized)))return false;
-      choice=r.choices.indexOf(normalized); // -1 is a valid submitted but incorrect constructed answer.
-    }else if(!Number.isInteger(choice)||choice<0||choice>=r.choices.length||ARCADE_INPUTS.has(r.type))return false;
-    r.votes.set(id,choice);return true;
+  function arcadeInput(state,id,roundId,action,t){
+    const r=state.round;if(!r||r.id!==roundId||t>=r.until||!r.eligible.has(id)||!action||typeof action!=='object')return false;
+    const role=r.eligible.get(id);
+    return action.kind==='join'?NightArcade.join(r.game,id,role,t):NightArcade.input(r.game,id,role,action,t);
   }
+  function duelVote(){return false} // old answer packets cannot submit live scores.
   function duelFinish(state){
     const r=state.round;if(!r)return null;
-    let reveal=[];
-    if(r.answer===null){
-      if(r.type==='roulette'){const n=ROULETTE_WHEEL[Math.floor(Math.random()*37)];r.answer=r.choices.indexOf(rouletteColor(n));reveal=[String(n),rouletteColor(n)]}
-      else if(r.type==='dice'){const roll=1+Math.floor(Math.random()*6);r.answer=roll-1;reveal=[String(roll)]}
-      else if(r.type==='slots'){const symbols=r.choices.slice(0,4);reveal=Array.from({length:3},()=>symbols[Math.floor(Math.random()*4)]);const pair=symbols.find(x=>reveal.filter(y=>x===y).length>=2);r.answer=pair?r.choices.indexOf(pair):4}
-      else{r.answer=Math.floor(Math.random()*r.choices.length);const ranks=['A','2','3','4','5','6','7','8','9','10','B','D','K'];reveal=[r.choices[r.answer],ranks[Math.floor(Math.random()*ranks.length)]]}
-    }
-    const stats={hunter:{correct:0,total:0},runner:{correct:0,total:0}};
-    for(const [id,choice] of r.votes){const role=r.eligible.get(id);if(!stats[role])continue;stats[role].total++;if(choice===r.answer)stats[role].correct++}
-    const h=stats.hunter,n=stats.runner;let winner='none';
-    if(h.total&&n.total&&(h.correct||n.correct)){const diff=h.correct*n.total-n.correct*h.total;winner=diff>0?'hunter':diff<0?'runner':'tie';if(winner==='tie'){state.score.hunter++;state.score.runner++}else state.score[winner]+=2}
+    const g=r.game,winner=NightArcade.result(g);
+    if(winner==='tie'){state.score.hunter++;state.score.runner++}else if(winner!=='none')state.score[winner]+=2;
+    const rewards=[],participants=[...g.joined].filter(([id,role])=>g.active?.has(id)&&(winner==='tie'||winner===role));
+    if(winner!=='none'&&participants.length){const [id,role]=participants[Math.floor(Math.random()*participants.length)];rewards.push(grantArcReward(state,id,role))}
     state.lastAnswers.clear();
-    for(const id of r.eligible.keys()){
-      const feedback=!r.votes.has(id)?'skipped':r.votes.get(id)===r.answer?'correct':'incorrect';
-      state.lastAnswers.set(id,feedback);
-    }
-    const rewards=[],used=[];
-    const participants=[...r.votes.keys()].filter(id=>r.eligible.has(id));
-    const correct=participants.filter(id=>r.votes.get(id)===r.answer);
-    const candidates=correct.length?correct:participants;
-    if(candidates.length){const id=candidates[Math.floor(Math.random()*candidates.length)];rewards.push(grantArcReward(state,id,r.eligible.get(id)))}
-    state.last={winner,stats,solution:r.choices[r.answer],id:r.id,type:r.type,reveal,rewards,used};state.round=null;return state.last;
+    state.last={id:r.id,type:r.type,winner,liveScore:{...g.score},rewards,used:[]};state.round=null;return state.last;
+  }
+  function liveRound(state,id){
+    const r=state.round;if(!r)return null;
+    return {id:r.id,type:r.type,until:r.until,eligible:r.eligible.has(id),joined:r.game.joined.has(id),game:NightArcade.view(r.game)};
   }
   function duelPublic(state,id,t=Date.now(),players=null){
-    const r=state.round;return {enabled:state.enabled,next:state.next,score:{...state.score},personal:{...(state.personal.get(id)||{shield:0,break:0,finish:0,objective:0,points:0,pauseUntil:0})},ranking:players?players.filter(p=>['hunter','runner'].includes(p.role)).map(p=>({id:p.id,name:p.name,role:p.role,score:missionMainScore(p,players,state.personal.get(p.id),true)})).sort((a,b)=>b.score-a.score):null,last:state.last?{...state.last,feedback:state.lastAnswers.get(id)||null,rewards:state.last.rewards.filter(x=>x.playerId===id),rewardAwarded:state.last.rewards.length>0}:null,round:r?{id:r.id,type:r.type,prompt:r.prompt,choices:t<r.readyAt||ARCADE_INPUTS.has(r.type)?[]:r.choices.slice(),stage:t<r.readyAt?r.preview:r.stage,readyAt:r.readyAt,until:r.until,eligible:r.eligible.has(id),vote:r.votes.has(id)?r.votes.get(id):null}:null};
+    return {enabled:state.enabled,next:state.next,score:{...state.score},personal:{...(state.personal.get(id)||{shield:0,break:0,finish:0,objective:0,points:0,pauseUntil:0})},ranking:players?players.filter(p=>['hunter','runner'].includes(p.role)).map(p=>({id:p.id,name:p.name,role:p.role,score:missionMainScore(p,players,state.personal.get(p.id),true)})).sort((a,b)=>b.score-a.score):null,last:state.last?{...state.last,rewards:state.last.rewards.filter(x=>x.playerId===id),rewardAwarded:state.last.rewards.length>0}:null,round:liveRound(state,id)};
   }
 
   const arcadeDrafts=new Map(),arcadeRevealTimers=new Map(),arcadeResultAt=new Map(),arcadeRole=prefix=>prefix==='duelLab'?(sim.role==='runner'?'runner':'hunter'):S.myId;
@@ -1814,7 +1769,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     if(!key||arcPopupSeen.get(prefix)===key)return;
     arcPopupSeen.set(prefix,key);
     if(r&&active){
-      openArcPopup(prefix,'event','ZWISCHENEVENT',EVENT_NAMES[r.type]||'Night Arcade','Ein persönlicher Zufallsvorteil für die Hauptrunde wird unter den richtigen Antworten verlost. Ohne richtige Antwort nehmen alle Teilnehmenden an der Verlosung teil.\nNur im sicheren Stand teilnehmen.');
+      openArcPopup(prefix,'event','ZWISCHENEVENT',EVENT_NAMES[r.type]||'Night Arcade','Hunter und Runner spielen live gegeneinander. Ein aktiver Teilnehmer des Siegerteams erhält einen von 40 Zufallsvorteilen. Bei Gleichstand wird unter aktiven Teilnehmern ausgelost.\nNur im sicheren Stand teilnehmen.');
       if(typeof FX!=='undefined')soundEffect('bonus');
     }else if(view.last?.rewards?.length){
       const detail=view.last.rewards.map(x=>'Dein Vorteil: '+x.description).join('\n');
@@ -1827,7 +1782,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     const p=view.personal||{},last=view.last,items=[];
     if(last&&!revealing){for(const r of last.rewards||[])items.push('Du hast '+r.title+' erhalten: '+r.description)}
     if(Number(p.pauseUntil||0)>Date.now()&&prefix==='duelLab')items.push('Spielpause aktiv: '+fmt(p.pauseUntil-Date.now()));
-    if(!revealing){if(p.shield)items.push('Fangschutz bereit');if(p.break)items.push('Auszeit-Joker bereit');if(p.finish)items.push('Finalbonus: +'+p.finish+' Missionspunkte bei regulärem Abschluss');if(p.objective)items.push('Missionsbonus: +'+p.objective+' bei erfülltem Hauptziel');if(p.points)items.push('Missions-Boost: +'+p.points+' persönliche Missionspunkte');}
+    if(!revealing){if(p.shield)items.push(p.shield+' × Fangschutz bereit');if(p.break)items.push(p.break+' × Auszeit-Joker bereit');if(p.finish)items.push('Finalbonus: +'+p.finish+' Missionspunkte bei regulärem Abschluss');if(p.objective)items.push('Missionsbonus: +'+p.objective+' bei erfülltem Hauptziel');if(p.points)items.push('Missions-Boost: +'+p.points+' persönliche Missionspunkte');}
     const key=JSON.stringify(items);if(node.dataset.key===key)return;node.dataset.key=key;node.replaceChildren();
     node.hidden=!items.length;if(!items.length)return;const label=arcElement('strong','','Deine persönlichen Vorteile'),rows=arcElement('div','arc-bonus-teams');for(const item of items)rows.append(arcElement('div','',item));node.append(label,rows);
   }
@@ -1852,7 +1807,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     $('missionPerkPanel').classList.toggle('hidden',!view?.enabled||!p||!['runner','hunter'].includes(p.role));
     $('missionPoints').textContent=String(missionMainScore(p,S.players,bonus,ended));
     const left=Math.max(0,Number(bonus.pauseUntil||0)-now()),own=[];
-    if(bonus.shield)own.push('Fangschutz bereit');if(bonus.break)own.push('Auszeit-Joker bereit');if(bonus.finish)own.push('Finalbonus +'+bonus.finish);if(bonus.objective)own.push('Missionsbonus +'+bonus.objective);if(bonus.points)own.push('Missions-Boost +'+bonus.points);
+    if(bonus.shield)own.push(bonus.shield+' × Fangschutz bereit');if(bonus.break)own.push(bonus.break+' × Auszeit-Joker bereit');if(bonus.finish)own.push('Finalbonus +'+bonus.finish);if(bonus.objective)own.push('Missionsbonus +'+bonus.objective);if(bonus.points)own.push('Missions-Boost +'+bonus.points);
     $('missionPerkStatus').textContent=left>0?'Spielpause aktiv: '+fmt(left)+' · keine Verfolgung oder Fanganfragen.':own.length?own.join(' · '):'Gewinne ein Zwischenevent, um einen persönlichen Vorteil für die Hauptrunde zu erhalten.';
     $('missionPauseBtn').disabled=!active||!bonus.break||left>0;
     $('missionPauseBtn').textContent=left>0?'Auszeit aktiv · '+fmt(left):'Auszeit-Joker einsetzen';
@@ -1861,31 +1816,31 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   }
   $('missionPauseBtn').onclick=()=>{if(S.phase==='playing'&&!me()?.disqualified)hostSend({t:'mission-pause'})};
 
-  function duelRender(prefix,view,t,onAnswer,canPlay=true,playing=true){
+  function currentLiveRound(prefix){
+    const id=prefix==='duelLab'?'lab-'+(sim.role==='runner'?'runner':'hunter'):S.myId;
+    const r=prefix==='duelLab'?liveRound(duelLab,id):S.host?liveRound(duelHost,id):duelView?.round;
+    if(!r)return null;
+    return {...r,game:{...r.game,offset:prefix==='duelLab'||S.host?0:S.clockOffset||0}};
+  }
+  function duelRender(prefix,view,t,onAction,canPlay=true,playing=true){
     const el=$(prefix+'Panel');if(!el)return;el.classList.toggle('hidden',!view?.enabled);if(!view?.enabled)return;
-    const r=view.round,remaining=r?Math.max(0,r.until-t):0,active=!!r&&remaining>0,memorizing=active&&t<r.readyAt;
-    const type=r?.type||view.last?.type||'';el.dataset.active=String(active);el.dataset.event=type;
-    $(prefix+'Title').textContent=EVENT_NAMES[type]||'Night Arcade';$(prefix+'Hunter').textContent=view.score.hunter;$(prefix+'Runner').textContent=view.score.runner;
-    $(prefix+'Clock').textContent=memorizing?'MERKEN '+fmt(r.readyAt-t):active?fmt(remaining):playing&&view.next>t?'NÄCHSTES '+fmt(view.next-t):'BEREIT';
-    arcStage(prefix,r,view.last,memorizing);
-    const revealKey=view.last&&chanceEvents.has(view.last.type)?view.last.id+':'+view.last.type:null;let revealState=arcadeResultAt.get(prefix);if(revealKey&&revealState?.key!==revealKey){revealState={key:revealKey,at:Date.now()};arcadeResultAt.set(prefix,revealState)}if(!revealKey)arcadeResultAt.delete(prefix);const revealing=!!revealKey&&(view.last.type==='roulette'?rouletteResults.get(prefix)?.pending===true:arcadeActionStates.get(prefix)?.pending===true);
-    let question='',status='';
-    if(r){question=r.prompt;status=memorizing?'15 Sekunden Vorschau · danach kannst du die Symbole selbst eingeben.':!active?'Auswertung läuft …':r.vote!==null?'Antwort gespeichert. Auswertung folgt für beide Teams.':!canPlay||!r.eligible?'Du schaust dieses Event an.':chanceEvents.has(type)?'Kostenloser Zufallstipp · keine Einsätze, nur Teampunkte.':'Eine Antwort pro Spieler · Genauigkeit zählt, nicht Geschwindigkeit.'}
-    else if(view.last){
-      const x=view.last,h=x.stats.hunter,n=x.stats.runner;
-      question=x.winner==='hunter'?'Hunter gewinnen!':x.winner==='runner'?'Runner gewinnen!':x.winner==='tie'?'Unentschieden!':'Keine Teampunkte';
-      const feedback={correct:'Deine Antwort war richtig.',incorrect:'Deine Antwort war falsch.',skipped:'Du hast diese Runde ausgelassen.'};
-      status=[feedback[x.feedback], 'Ergebnis: '+x.solution+' · Hunter '+h.correct+'/'+h.total+' · Runner '+n.correct+'/'+n.total+' richtig.'].filter(Boolean).join(' ');
-      if(x.winner==='none')status+=!h.total||!n.total?' Für Teampunkte müssen beide Teams mitspielen.':' Niemand hat richtig geantwortet.';
-    }
-    else{question=playing?'Das nächste Event kommt automatisch.':'Night Arcade · separate Teamwertung';status='Zwei Punkte für das bessere Team, je ein Punkt bei Gleichstand. Keine Pflichtteilnahme. Ein teilnehmender Spieler erhält zusätzlich einen persönlichen Zufallsvorteil für die Hauptrunde.'}
-    if(revealing){question=view.last?.type==='roulette'?'Roulette · Ergebnis aufdecken':'Das Ergebnis wird aufgedeckt …';status=view.last?.type==='roulette'?'Zieh das Rad an. Dein Schwung beeinflusst die Animation, nicht das gemeinsame Zufallsergebnis.':'Führe die Spielaktion aus oder nutze den Button. Das Zufallsergebnis ist für beide Teams gleich.'}
-    if(prefix==='duel'&&S.phase==='ended'&&!revealing){const h=view.score.hunter,n=view.score.runner;question=h===n?'Night Arcade · Gleichstand':h>n?'Night Arcade · Hunter gewinnen':'Night Arcade · Runner gewinnen';status='Endstand der separaten Eventwertung. '+status}
-    $(prefix+'Question').textContent=question;if($(prefix+'Status').textContent!==status)$(prefix+'Status').textContent=status;renderArcBonus(prefix,view,revealing);arcEventAnnouncement(prefix,view,r,active,revealing);
-    const pending=prefix==='duel'&&duelPending===r?.id;
-    const key=JSON.stringify([r?.id,r?.type,r?.choices,r?.vote,active,memorizing,canPlay,r?.eligible,pending,arcadeRole(prefix)]);if(duelRendered.get(prefix)===key)return;duelRendered.set(prefix,key);
-    const options=$(prefix+'Options');options.replaceChildren();if(!r||memorizing)return;
-    arcControls(prefix,r,options,!active||!canPlay||!r.eligible||r.vote!==null||pending,onAnswer);
+    const r=view.round,active=!!r&&r.until>t,type=r?.type||view.last?.type||'';
+    el.dataset.active=String(active);el.dataset.event=type;
+    $(prefix+'Title').textContent=EVENT_NAMES[type]||'Night Arcade';
+    $(prefix+'Hunter').textContent=view.score.hunter;$(prefix+'Runner').textContent=view.score.runner;
+    $(prefix+'Clock').textContent=active?fmt(Math.max(0,(r.game.end||r.until)-t)):playing&&view.next>t?'NÄCHSTES '+fmt(view.next-t):'BEREIT';
+    const stage=$(prefix+'Stage');stage.classList.remove('visible','arcade-stage');if(stage.childNodes.length)stage.replaceChildren();
+    let question='Live-Teamduelle · separate Arcade-Wertung',status='Beide Teams treten freiwillig an. Je nach Spiel steuert ihr gemeinsam oder wechselt euch ab. Ein aktiver Teilnehmer des Siegerteams erhält einen von 40 persönlichen Vorteilen.';
+    if(r){question=EVENT_NAMES[type]+' · Hunter vs Runner';status=!active?'Auswertung läuft …':!canPlay||!r.eligible?'Du schaust dieses Event an.':r.joined?'Du bist für dein Team angemeldet.':'Tippe auf „Für mein Team antreten“. Beide Teams müssen beitreten.'}
+    else if(view.last){const x=view.last;question=x.winner==='hunter'?'Hunter gewinnen!':x.winner==='runner'?'Runner gewinnen!':x.winner==='tie'?'Unentschieden!':'Kein gewertetes Duell';status='Spielstand: Hunter '+x.liveScore.hunter+' : '+x.liveScore.runner+' Runner. '+(x.rewardAwarded?'Ein persönlicher Vorteil wurde vergeben.':'Kein Vorteil vergeben.')}
+    $(prefix+'Question').textContent=question;if($(prefix+'Status').textContent!==status)$(prefix+'Status').textContent=status;
+    renderArcBonus(prefix,view,false);arcEventAnnouncement(prefix,view,r,active,false);
+    const key=JSON.stringify([r?.id,type,active,canPlay,r?.eligible,arcadeRole(prefix)]);if(duelRendered.get(prefix)===key)return;duelRendered.set(prefix,key);
+    const options=$(prefix+'Options');options.classList.add('arc-custom');options.replaceChildren();if(!active)return;
+    if(!window.NightArcade){options.textContent='Minispiel konnte nicht geladen werden. Bitte aktualisieren.';return}
+    const role=prefix==='duelLab'?(sim.role==='runner'?'runner':'hunter'):myRole();
+    NightArcade.mount(options,r,role,action=>onAction(r.id,action),()=>currentLiveRound(prefix),canPlay&&r.eligible);
+    if(type==='glutball'){const link=arcElement('a','','Glutball-Original separat öffnen (alle Modi)');link.href='./arcade/glutball.html';link.target='_blank';link.rel='noopener';options.append(link)}
   }
   function showGamePane(id){
     if(id==='arcadePane'&&$('arcadeNav').hidden)id='fieldPane';
@@ -1931,21 +1886,31 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     $('arcadeNav').hidden=!view?.enabled;
     if(S.phase==='ended'){renderRoundSummary(view);return}
     if(!view?.enabled&&!$('arcadePane').hidden)showGamePane('fieldPane');
-    renderMissionPerks(view);duelRender('duel',view,now(),(id,choice)=>{if(!S.host){duelPending=id;if(!hostSend({t:'duel-answer',id,choice}))duelPending=null;duelShow();setTimeout(()=>{if(duelPending===id){duelPending=null;duelShow()}},4000)}else hostSend({t:'duel-answer',id,choice})},S.phase==='playing'&&!me()?.disqualified,S.phase==='playing');
+    renderMissionPerks(view);duelRender('duel',view,now(),(id,action)=>hostSend({t:'arcade-input',id,action}),S.phase==='playing'&&!me()?.disqualified,S.phase==='playing');
   }
   function duelHostTick(t){
     if(!duelHost.enabled||S.phase!=='playing')return;
-    if(duelHost.round&&(t>=duelHost.round.until||duelHost.round.votes.size===duelHost.round.eligible.size)){duelFinish(duelHost);sync();return}
-    if(duelHost.round&&duelHost.round.preview&&t>=duelHost.round.readyAt&&!duelHost.round.previewSynced){duelHost.round.previewSynced=true;sync()}
+    if(duelHost.round&&(t>=duelHost.round.until||duelHost.round.game.finished)){duelFinish(duelHost);sync();return}
     if(!duelHost.round&&t>=duelHost.next&&t+DUEL_WINDOW<=S.endAt){
       duelHost.next=t+duelHost.interval;const eligible=S.players.filter(p=>!p.disqualified&&!S.offlineSince.has(p.id)&&['hunter','runner'].includes(p.role));
       if(!eligible.some(p=>p.role==='hunter')||!eligible.some(p=>p.role==='runner')){sync();return}
-      if(duelOpen(duelHost,t,eligible)){sync();sendAll({t:'event',heading:EVENT_NAMES[duelHost.round.type]+' verfügbar',message:'Freiwilliges Zwischenevent. Nur im sicheren Stand teilnehmen.'})}
+      if(duelOpen(duelHost,t,eligible)){sync();sendAll({t:'event',heading:EVENT_NAMES[duelHost.round.type]+' verfügbar',message:'Live-Teamduell · freiwillig · nur im sicheren Stand spielen.'})}
     }
   }
-  function duelLabShow(){if(!lab.active)return;const id=sim.role==='runner'?'lab-runner':'lab-hunter';duelRender('duelLab',duelPublic(duelLab,id),Date.now(),(round,choice)=>{duelVote(duelLab,id,round,choice,Date.now());duelLabShow()},true,false)}
+  let liveBroadcastAt=0;
+  setInterval(()=>{
+    const t=Date.now();
+    if(lab.active&&duelLab.round){NightArcade.tick(duelLab.round.game,t);if(duelLab.round.game.finished){duelFinish(duelLab);duelLabShow()}return}
+    if(!S.host||S.phase!=='playing'||!duelHost.round)return;
+    const r=duelHost.round;NightArcade.tick(r.game,t);
+    if(r.game.finished){duelFinish(duelHost);sync();return}
+    if(t-liveBroadcastAt<90)return;liveBroadcastAt=t;
+    for(const p of S.players)if(p.id!==S.myId&&!p.disqualified&&!S.offlineSince.has(p.id))sendTo(p.id,{t:'arcade-live',round:liveRound(duelHost,p.id)});
+  },50);
+  function duelLabShow(){if(!lab.active)return;const id='lab-'+(sim.role==='runner'?'runner':'hunter');duelRender('duelLab',duelPublic(duelLab,id),Date.now(),(round,action)=>{arcadeInput(duelLab,id,round,action,Date.now());duelLabShow()},true,false)}
   $('duelLabStart').onclick=()=>{if(!lab.active)return;duelOpen(duelLab,Date.now(),[{id:'lab-hunter',role:'hunter'},{id:'lab-runner',role:'runner'}],$('duelLabType').value);duelLabShow()};
-  $('duelLabOther').onclick=()=>{if(!lab.active||!duelLab.round)return;const r=duelLab.round,id=sim.role==='runner'?'lab-hunter':'lab-runner';duelVote(duelLab,id,r.id,ARCADE_INPUTS.has(r.type)?r.choices[Math.floor(Math.random()*r.choices.length)]:Math.floor(Math.random()*r.choices.length),Date.now());duelLabShow()};
+  $('duelLabOther').textContent='Gegenteam beitreten (Test)';
+  $('duelLabOther').onclick=()=>{if(!lab.active||!duelLab.round)return;const id=sim.role==='runner'?'lab-hunter':'lab-runner';arcadeInput(duelLab,id,duelLab.round.id,{kind:'join'},Date.now());duelLabShow()};
   $('duelLabEnd').onclick=()=>{if(lab.active){duelFinish(duelLab);duelLabShow()}};
   $('duelLabReward').onclick=()=>{if(!lab.active)return;const role=sim.role==='runner'?'runner':'hunter',id='lab-'+role,r=grantArcReward(duelLab,id,role);duelLabShow();openArcPopup('duelLab','reward','DU HAST GEWONNEN',r.title,r.description)};
   $('duelLabPopup').onclick=()=>{if(lab.active)openArcPopup('duelLab','event','ZWISCHENEVENT',EVENT_NAMES[$('duelLabType').value]||'Night Arcade','Ein persönlicher Vorteil für die Hauptrunde wartet.\nLokale Vorschau.');};
@@ -2159,7 +2124,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     c.on('close',disconnected);c.on('error',disconnected);
   }
   function approve(id,ok){const item=S.pending.get(id);if(!item)return;S.pending.delete(id);if(ok&&item.conn.open){S.clients.set(id,item.conn);S.lastClientSeen.set(id,Date.now());S.rejoinKeys.set(id,item.token);S.players.push({id,name:item.name,role:'none',preference:item.preference,host:false});safeSend(item.conn,{t:'approved'});sync();notify('Spieler aufgenommen',item.name);cue('join',{voice:true})}else{safeSend(item.conn,{t:'denied',reason:'Der Host hat die Anfrage abgelehnt.'});setTimeout(()=>item.conn.close(),180)}renderPending();renderTeams();checkStart()}
-  function receiveHostMessage(data){if(!data||typeof data!=='object'||!['snapshot','waiting','denied','approved','ping','runner-hide','hunter-scan','radar-stop','camo','event','pulse-runner','pulse-hunter','stop','reaction','mock-signal','mock-accepted','mock-denied','capture-prompt','capture-result','announcement','capture-event','reveal-coordinate','reveal-hide','proximity-alert','resumed','ping-ack','voice-part','link-pong'].includes(data.t))return;
+  function receiveHostMessage(data){if(!data||typeof data!=='object'||!['snapshot','waiting','denied','approved','ping','runner-hide','hunter-scan','radar-stop','camo','event','pulse-runner','pulse-hunter','stop','reaction','mock-signal','mock-accepted','mock-denied','capture-prompt','capture-result','announcement','capture-event','reveal-coordinate','reveal-hide','proximity-alert','resumed','ping-ack','voice-part','link-pong','arcade-live'].includes(data.t))return;
     if(data.t==='link-pong')return;
     if(data.t==='waiting'){
       $('joinStateTitle').textContent='Warte auf den Host';
@@ -2185,6 +2150,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
       proximityRender();return;
     }
     if(!S.approved)return;
+    if(data.t==='arcade-live'){if(!S.host&&S.phase==='playing'&&duelView?.round?.id===data.round?.id&&duelView.round.type===data.round.type)duelView.round=data.round;return}
     switch(data.t){
       case 'proximity-alert':
         if(myRole()==='runner'&&!me()?.disqualified&&S.phase==='playing'&&S.gpsWanted){
@@ -2431,7 +2397,8 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   function onHostData(conn,data){if(!S.host||!data||typeof data!=='object')return;const id=conn.peer;if(!S.players.some(p=>p.id===id))return;const role=roleOf(id),player=S.players.find(p=>p.id===id);
 
     if(data.t==='mission-pause'){if(!player.disqualified)hostMissionPause(id);return}
-    if(data.t==='duel-answer'){if(S.phase==='playing'&&!player.disqualified&&duelVote(duelHost,id,data.id,data.choice,Date.now()))sync();return}
+    if(data.t==='duel-answer')return;
+    if(data.t==='arcade-input'){if(S.phase==='playing'&&!player.disqualified&&!S.offlineSince.has(id)&&arcadeInput(duelHost,id,data.id,data.action,Date.now())&&data.action.kind==='join')sync();return}
     if(data.t==='link-ping'){sendTo(id,{t:'link-pong'});if(data.resume===true&&role==='runner'&&!player.disqualified&&S.phase==='playing'&&S.lastPingSlot>0&&Date.now()-(S.chaseAt+S.lastPingSlot*PING_MS)<PING_MS){if(S.lastRunnerById.get(id)===S.lastPingSlot)sendTo(id,{t:'ping-ack',slot:S.lastPingSlot,round:S.chaseAt});else sendTo(id,{t:'pulse-runner',slot:S.lastPingSlot})}return}
     if(data.t==='voice-part'){hostVoicePart(id,player,data);return}
     if(data.t==='proximity-location'){return} // No continuous location exchange.
