@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f5f7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -568,7 +568,9 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
 </style><style id="arcade-event-announcement">
 .arc-event-popup{position:fixed;inset:0;z-index:995;display:grid;place-items:center;padding:18px;pointer-events:none;isolation:isolate}.arc-event-popup[hidden]{display:none!important}.arc-event-popup:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#071323b5,transparent 73%);z-index:-1}.arc-event-popup-card{pointer-events:auto;position:relative;overflow:hidden;width:min(100%,455px);padding:26px 21px 19px;border-radius:25px;border:1px solid #a5c4fa85;background:linear-gradient(140deg,#233d64,#101b31 60%,#1f2744);box-shadow:0 16px 60px #000a,0 0 35px #81b1fc38;text-align:center;color:#f2f7ff;animation:arc-popup-in .44s cubic-bezier(.2,.8,.2,1.1) both}.arc-event-popup-card:before{content:"";position:absolute;inset:-100%;z-index:-1;background:repeating-conic-gradient(from 0deg,transparent 0 20deg,#a4c9ff12 20deg 22deg);animation:arc-popup-orbit 14s linear infinite}.arc-event-popup[data-kind=reward] .arc-event-popup-card{background:linear-gradient(145deg,#49361b,#22232f 66%,#3b2d20);border-color:#e7c777a0;box-shadow:0 16px 55px #000a,0 0 35px #ffcb6938}.arc-popup-kicker{letter-spacing:.25em;font-size:10px;font-weight:850;color:#c1d6f5}.arc-popup-main{font-size:clamp(29px,9vw,48px);font-weight:950;letter-spacing:-.055em;line-height:1.03;margin:11px 0;overflow-wrap:anywhere}.arc-popup-event{font-size:clamp(18px,5vw,25px);font-weight:850;color:#ffdc91;line-height:1.2}.arc-popup-detail{font-size:13px;color:#d3dff2;margin:11px 0 18px;line-height:1.5;white-space:pre-line}.arc-popup-actions{display:flex;gap:8px}.arc-popup-actions .btn{flex:1;min-width:0}.arc-popup-actions .btn:first-child{background:#ffedc8;color:#30210e;border-color:#d5ab66}.arc-popup-actions .btn:last-child{color:#e1ebfa;background:#17243c;border-color:#7a92b854}.arc-popup-track{height:3px;border-radius:9px;background:#ffffff22;margin:16px 0 0;overflow:hidden}.arc-popup-track>div{height:100%;background:#e4c17e;transform-origin:left;animation:arc-popup-time 7s linear forwards}.arc-bonus-line{margin:9px 0 12px;padding:10px;border:1px solid var(--ns-edge);border-radius:11px;background:var(--soft);font-size:12px;line-height:1.5;color:var(--muted)}.arc-bonus-line strong{color:var(--fg)}.arc-bonus-line[hidden]{display:none!important}.arc-bonus-teams{display:grid;gap:5px;margin-top:4px}.arc-bonus-teams>div{overflow-wrap:anywhere}
 @keyframes arc-popup-in{from{opacity:0;transform:translateY(14px) scale(.87)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes arc-popup-orbit{to{transform:rotate(360deg)}}@keyframes arc-popup-time{to{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){.arc-event-popup-card,.arc-event-popup-card:before,.arc-popup-track>div{animation:none!important}}html.ns-fx-off .arc-event-popup-card,html.ns-fx-off .arc-event-popup-card:before,html.ns-fx-off .arc-popup-track>div{animation:none!important}
-</style></head>
+</style>
+<link rel="stylesheet" href="./player-ui.css">
+</head>
 <body>
 <div class="ambient"></div><div class="grain"></div>
 <div class="app">
@@ -582,40 +584,78 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   </header>
   <section class="screen active" id="homeScreen">
     <div class="hero">
-      <div class="eyebrow">OUTDOOR · TEAMGAME</div>
+      <div class="eyebrow">Outdoor-Teamspiel · ab 2 Personen</div>
       <h1>Die Stadt ist <span>dein Spielfeld.</span></h1>
-      <p>Verstecken, suchen, clever spielen. Erlebe NIGHTSHIFT mit Freunden – zwei Teams, taktische GPS-Signale, Live-Reaktionen und eine echte Mission draußen.</p>
-      <div class="hero-features" aria-label="Spielvorteile"><span><i class="feature-dot blue-dot"></i> Zwei Teams</span><span><i class="feature-dot orange-dot"></i> GPS-Signale</span><span><i class="feature-dot green-dot"></i> Ohne Konto</span></div>
+      <p>Die Runner bekommen Vorsprung. Die Hunter suchen sie anhand einzelner GPS-Signale. Ein Fang zählt, wenn ihn der Runner auf seinem Handy bestätigt.</p>
+      <div class="home-actions">
+        <button type="button" class="btn play-entry" id="playEntry">Mit Freunden spielen</button>
+        <button type="button" class="btn practice-entry" id="practiceBtn">Proberunde spielen</button>
+      </div>
     </div>
     <div class="home-grid">
       <div class="panel profile-panel">
-        <div class="panel-heading"><span class="step-icon">01</span><div><div class="panel-title">Dein Profil</div><div class="sub">So erkennen dich die anderen Spieler.</div></div></div>
+        <h2 class="panel-title">Dein Profil</h2>
         <label class="label" for="myName">Spielername</label>
-        <input class="field" id="myName" maxlength="20" placeholder="Wie sollen wir dich nennen?" autocomplete="nickname">
-        <label class="label">Wunschteam</label>
-        <div class="two team-choice"><button type="button" class="btn selected" id="prefHunter"><span class="team-dot hunter-dot"></span> Hunter</button><button type="button" class="btn" id="prefRunner"><span class="team-dot runner-dot"></span> Runner</button></div>
-        <p class="profile-hint"><span aria-hidden="true">ⓘ</span> Der Host entscheidet später über die endgültige Teamverteilung.</p>
-        <label class="consent"><input id="privacyConsent" type="checkbox"><span>Ich stimme der GPS-Weitergabe während des Spiels zu (für Hunter optional, für Runner zur aktiven Teilnahme erforderlich). Runner senden alle fünf Minuten einen aktuellen GPS-Punkt. Hunter können freiwillig am Radar teilnehmen. Es gibt keine dauerhafte GPS-Abfrage und keine Live-Nähe-Warnung. Nach einem von einem Runner bestätigten Fang ist mein Standort für zehn Sekunden für alle verbundenen Mitspieler auf der Karte sichtbar. Ich kann die Freigabe jederzeit stoppen.</span></label>
+        <input class="field" id="myName" maxlength="20" placeholder="Dein Name im Spiel" autocomplete="nickname" aria-describedby="nameError">
+        <p id="nameError" class="field-error" role="alert" hidden></p>
+        <div class="label" id="roleLabel">Wunschteam</div>
+        <div class="two team-choice" role="group" aria-labelledby="roleLabel">
+          <button type="button" class="btn selected" id="prefHunter" aria-pressed="true"><span class="team-dot hunter-dot"></span> Hunter</button>
+          <button type="button" class="btn" id="prefRunner" aria-pressed="false"><span class="team-dot runner-dot"></span> Runner</button>
+        </div>
+        <p class="profile-hint" id="prefHint">Als Hunter suchst du die Runner. Dein GPS ist freiwillig. Der Host teilt die Teams ein.</p>
+        <label class="consent"><input id="privacyConsent" type="checkbox" aria-describedby="gpsDisclosure"><span>Wenn ich GPS aktiviere, dürfen Mitspieler meine Spielsignale sehen. Nach einem bestätigten Fang ist mein Standort zehn Sekunden für alle im Raum sichtbar.</span></label>
+        <details class="rules-details" id="gpsDisclosure"><summary>Wer sieht meinen Standort?</summary>
+          <p>Runner teilen alle fünf Minuten einen GPS-Punkt. Hunter können sich alle zwölf Minuten für einen Radar-Snapshot melden. Ein Mock-Sound zeigt den Runner drei Sekunden lang. Nach einem bestätigten Fang sehen alle verbundenen Mitspieler die freigegebenen Positionen für zehn Sekunden.</p>
+          <p>GPS nutzt einzelne Messungen. Du kannst es jederzeit stoppen. Als aktiver Runner scheidest du dabei aus.</p>
+        </details>
       </div>
       <div class="panel play-panel">
-        <div class="panel-heading"><span class="step-icon">02</span><div><div class="panel-title">Spiel starten</div><div class="sub">Erstelle eine neue Lobby oder tritt Freunden bei.</div></div></div>
-        <div class="join-section"><div class="action-heading"><span class="action-symbol">＋</span><strong>Neues Spiel</strong></div><label class="label" for="createRoomName">Raumname</label><input class="field" id="createRoomName" maxlength="30" placeholder="z. B. Nachtjagd"><button id="createBtn" class="btn primary block mt">Raum erstellen <span aria-hidden="true">↗</span></button></div>
-        <div class="or-divider"><span>ODER</span></div>
-        <div class="join-section"><div class="action-heading"><span class="action-symbol">→</span><strong>Bestehendem Spiel beitreten</strong></div><label class="label" for="joinCode">Einladungscode</label><input class="field" id="joinCode" maxlength="5" placeholder="4-STELLIGER CODE" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.18em"><button id="joinBtn" class="btn secondary block mt">Mit Code beitreten <span aria-hidden="true">→</span></button><button id="resumeBtn" type="button" class="btn blue block mt hidden">Gespeicherter Runde erneut beitreten</button></div>
+        <h2 class="panel-title">Mit Freunden spielen</h2>
+        <div class="mode-switch" role="group" aria-label="Zugang zur Lobby">
+          <button type="button" id="modeJoin" aria-pressed="true" aria-controls="joinFields">Beitreten</button>
+          <button type="button" id="modeCreate" aria-pressed="false" aria-controls="createFields">Raum erstellen</button>
+        </div>
+        <form id="joinFields" novalidate>
+          <label class="label" for="joinCode">Einladungscode</label>
+          <input class="field room-input" id="joinCode" maxlength="5" placeholder="z. B. 7K9P" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="joinError">
+          <button id="joinBtn" type="submit" class="btn primary block mt">Beitritt anfragen</button>
+        </form>
+        <form id="createFields" novalidate hidden>
+          <label class="label" for="createRoomName">Raumname <span class="sub">(optional)</span></label>
+          <input class="field" id="createRoomName" maxlength="30" placeholder="z. B. Nachtjagd">
+          <button id="createBtn" type="submit" class="btn primary block mt">Lobby erstellen</button>
+        </form>
+        <p id="joinError" class="field-error" role="alert" hidden></p>
+        <button id="resumeBtn" type="button" class="btn blue block mt hidden">Gespeicherter Runde erneut beitreten</button>
       </div>
     </div>
-    <div class="privacy-note"><span aria-hidden="true">🔒</span><p><strong>Privat und unkompliziert.</strong> Kein Benutzerkonto, kostenlos und Peer-to-Peer. Hunter können ohne GPS beitreten und spielen. Runner benötigen GPS; GPS wird nur für einzelne Messungen aktiviert; eine Live-Nähe-Warnung gibt es im Akkusparmodus nicht. Für GPS benötigst du HTTPS und eine Standortfreigabe. Lass dein Smartphone während des Spiels geöffnet.</p></div>
-    <div class="footerline">BUILT FOR THE NIGHT · PLAY RESPONSIBLY</div>
+    <p class="privacy-note">Jede Person spielt auf dem eigenen Handy. Lasst die Spielseite während der Runde geöffnet. Für die Proberunde brauchst du nur dieses Gerät.</p>
   </section>
   <section class="screen" id="roomScreen">
-    <div class="sectionhead"><div><h2 id="roomTitle">Lobby</h2><div class="roomname" id="roomSubtitle">Raum wird geladen …</div></div><button id="copyCode" class="btn tiny">Code kopieren</button></div>
+    <div class="sectionhead"><div><h2 id="roomTitle">Lobby</h2><div class="roomname" id="roomSubtitle">Raum wird geladen …</div></div></div>
     <div class="panel">
       <div class="row-between"><div><div class="eyebrow">RAUMCODE</div><div class="code" id="roomCodeText">••••</div></div><span class="pill" id="myTeamPill">TEAM OFFEN</span></div>
-      <div class="stats mt"><div class="stat"><b id="countPlayers">0</b><small>SPIELER</small></div><div class="stat"><b class="text-blue" id="countHunters">0</b><small>HUNTER</small></div><div class="stat"><b class="text-orange" id="countRunners">0</b><small>RUNNER</small></div></div>
-      <div id="waitApproval" class="event-box hidden"><span class="event-spark">ANFRAGE GESENDET</span><h3>Warte auf den Host</h3><p>Der Host muss dich erst freischalten. Solange wird kein Standort übertragen.</p></div>
+      <div class="invite-actions" id="inviteActions">
+        <button type="button" id="inviteBtn" class="btn primary">Einladung teilen</button>
+        <button type="button" id="copyCode" class="btn">Code kopieren</button>
+      </div>
+      <div class="stats mt" id="lobbyStats"><div class="stat"><b id="countPlayers">0</b><small>SPIELER</small></div><div class="stat"><b class="text-blue" id="countHunters">0</b><small>HUNTER</small></div><div class="stat"><b class="text-orange" id="countRunners">0</b><small>RUNNER</small></div></div>
+      <div id="waitApproval" class="event-box hidden" role="status"><h3 id="joinStateTitle">Verbindung wird aufgebaut …</h3><p id="joinStateHint">Der Raum wird gesucht.</p></div>
     </div>
+    <div id="pendingSection" class="panel mt hidden"><h3 class="panel-title">Beitrittsanfragen</h3><div id="pendingList"></div></div>
+    <div class="panel mt hidden" id="startPanel">
+      <div class="row-between"><h3 class="panel-title">Bereit zum Start?</h3><span class="pill" id="readyCount"></span></div>
+      <ul class="ready-list">
+        <li id="readyTeams"></li><li id="readyField"></li><li id="readyBonus"></li><li id="readyGps"></li>
+      </ul>
+      <div id="readyText" class="sub" role="status"></div>
+      <button type="button" id="setupNext" class="btn block mt"></button>
+      <button type="button" id="startGame" class="btn orange block mt" disabled>Jagd starten</button>
+    </div>
+    <div id="guestLobby" class="panel mt hidden"><h3 class="panel-title" id="guestTitle">Dein Team</h3><p class="sub" id="guestHint" role="status"></p><button id="guestGps" type="button" class="btn blue mt" hidden>GPS für die Runde aktivieren</button></div>
     <div class="panel mt" id="hostSetup">
-      <div class="panel-title">Spielregeln</div><div class="sub">Nur der Host kann diese Einstellungen vor dem Start ändern.</div><div class="ns-event-config"><div class="row-between"><div><div class="panel-title">Zwischenevents</div><div class="sub">10 Minispiele · persönliche Vorteile für die Hauptrunde</div></div><span class="pill" id="eventCount">10 / 10</span></div><label class="consent"><input type="checkbox" id="duelEnabled" checked><span><strong>Zwischenevents aktivieren</strong> · alle Spiele freiwillig, ohne Einsatz oder Echtgeld.</span></label><div id="eventChoices" class="ns-event-choices"><label class="ns-event-choice"><input type="checkbox" data-event-choice="mind" checked><span><strong>Mind Clash</strong><small>Kopfrechnen und Zahlenfolgen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="roulette" checked><span><strong>Night Roulette</strong><small>Europäisches Roulette-Rad mit 37 Zahlen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="dice" checked><span><strong>Dice Clash</strong><small>Würfelseite wählen und animiert würfeln</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="slots" checked><span><strong>Lucky Reels</strong><small>Drei unabhängig rollende Symbolwalzen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="cards" checked><span><strong>Card Flip</strong><small>Kartenzeichen vorhersagen · animiertes Aufdecken</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="code" checked><span><strong>Code Breaker</strong><small>Zahlencode entschlüsseln</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="symbols" checked><span><strong>Symbol Rush</strong><small>Muster vervollständigen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="words" checked><span><strong>Word Scramble</strong><small>Wörter rückwärts erkennen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="odd" checked><span><strong>Odd One Out</strong><small>Unpassenden Begriff finden</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="memory" checked><span><strong>Memory Vault</strong><small>Symbolfolge merken und wiedererkennen</small></span></label></div><div class="two mt"><button type="button" class="btn tiny" id="eventsAll">Alle auswählen</button><button type="button" class="btn tiny" id="eventsNone">Alle abwählen</button></div><label class="label" for="eventInterval">Abstand zwischen Events</label><select class="field" id="eventInterval"><option value="3">3 Minuten</option><option value="5" selected>5 Minuten</option><option value="8">8 Minuten</option><option value="10">10 Minuten</option></select><p class="micro">Erstes Event nach 3 Minuten, danach im gewählten Abstand. Alle aktivierten Spiele kommen in zufälliger Reihenfolge, bevor sich ein Typ wiederholt.</p></div>
+      <div class="panel-title">Spielregeln</div><div class="sub">Nur der Host kann diese Einstellungen vor dem Start ändern.</div><details class="ns-event-config rules-details"><summary>Night Arcade einstellen <span class="pill" id="eventCount">10 / 10</span></summary><label class="consent"><input type="checkbox" id="duelEnabled" checked><span><strong>Zwischenevents aktivieren</strong> · alle Spiele freiwillig, ohne Einsatz oder Echtgeld.</span></label><div id="eventChoices" class="ns-event-choices"><label class="ns-event-choice"><input type="checkbox" data-event-choice="mind" checked><span><strong>Mind Clash</strong><small>Kopfrechnen und Zahlenfolgen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="roulette" checked><span><strong>Night Roulette</strong><small>Europäisches Roulette-Rad mit 37 Zahlen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="dice" checked><span><strong>Dice Clash</strong><small>Würfelseite wählen und animiert würfeln</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="slots" checked><span><strong>Lucky Reels</strong><small>Drei unabhängig rollende Symbolwalzen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="cards" checked><span><strong>Card Flip</strong><small>Kartenzeichen vorhersagen · animiertes Aufdecken</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="code" checked><span><strong>Code Breaker</strong><small>Zahlencode entschlüsseln</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="symbols" checked><span><strong>Symbol Rush</strong><small>Muster vervollständigen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="words" checked><span><strong>Word Scramble</strong><small>Wörter rückwärts erkennen</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="odd" checked><span><strong>Odd One Out</strong><small>Unpassenden Begriff finden</small></span></label><label class="ns-event-choice"><input type="checkbox" data-event-choice="memory" checked><span><strong>Memory Vault</strong><small>Symbolfolge merken und wiedererkennen</small></span></label></div><div class="two mt"><button type="button" class="btn tiny" id="eventsAll">Alle auswählen</button><button type="button" class="btn tiny" id="eventsNone">Alle abwählen</button></div><label class="label" for="eventInterval">Abstand zwischen Events</label><select class="field" id="eventInterval"><option value="3">3 Minuten</option><option value="5" selected>5 Minuten</option><option value="8">8 Minuten</option><option value="10">10 Minuten</option></select><p class="micro">Erstes Event nach 3 Minuten, danach im gewählten Abstand. Alle aktivierten Spiele kommen in zufälliger Reihenfolge, bevor sich ein Typ wiederholt.</p></details>
       <div class="area-selector" id="areaSelector">
         <label class="label" style="margin-top:0">Spielgebiet auswählen</label>
         <div class="area-tabs"><button type="button" class="btn selected" id="areaModeRadius">Umkreis</button><button type="button" class="btn" id="areaModeAdmin">Stadt / Stadtteil</button></div>
@@ -630,45 +670,62 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
       </div>
       <label class="label" for="durationRange">Spieldauer</label><div class="number-row"><span class="sub">Ab Beginn der Jagd</span><span class="number" id="durationValue">60 min</span></div><input id="durationRange" class="range" type="range" min="20" max="180" step="10" value="60">
       <label class="label" for="leadRange">Runner-Vorsprung</label><div class="number-row"><span class="sub">Vor dem ersten Hunter-Start</span><span class="number" id="leadValue">5 min</span></div><input id="leadRange" class="range" type="range" min="0" max="15" step="1" value="5">
-      <p class="micro">Bei einem bestätigten Fang werden die aktuellen Standorte aller GPS-aktiven Spieler für exakt zehn Sekunden für alle Mitspieler sichtbar. Danach werden die temporären Marker gelöscht.</p>
-      <p class="micro">Fangen: Hunter stellt eine Anfrage; der Runner bestätigt persönlich auf seinem Gerät. Nur Runner dürfen Fahrzeuge insgesamt höchstens 10 Minuten je Runde nutzen (Fahrzeugmodus manuell starten/stoppen). Runner, die GPS freiwillig ausschalten, scheiden sofort aus. Hunter können GPS jederzeit ohne Ausscheiden stoppen. Aus Sicherheitsgründen niemanden anfassen, bedrängen oder über Straßen verfolgen.</p><p class="micro">Runner → Hunter: GPS alle 5 Minuten. Hunter → Runner: 12-Minuten-Snapshot für 60 Sekunden, nur bei freiwillig aktivem Hunter-GPS. Ohne Hunter-GPS gibt es für diesen Hunter kein Radar-Signal. GPS wird nicht dauerhaft abgefragt; keine Live-Nähe-Warnung. Sonderaktionen lösen bei Bedarf eine einzelne Messung aus. Nach einem Drittel der Jagdzeit: Bonusziel für 2 unterdrückte Runner-Pings. Nur Runner benötigen GPS. Freiwilliges GPS-Abschalten während der Runde führt bei Runnern zum Ausscheiden; bei Verbindungsabbruch sind fünf Minuten für den Wiederbeitritt vorgesehen. Ein verspäteter Runner-Ping wird nach 65 Sekunden angemahnt und kann bis zum nächsten regulären Ping nachgereicht werden. Hunter-Radar ist freiwillig. Standortfreigabe ist jederzeit stoppbar.</p>
+      <details class="rules-details"><summary>Spielregeln im Detail</summary><p class="micro">Bei einem bestätigten Fang werden die aktuellen Standorte aller GPS-aktiven Spieler für exakt zehn Sekunden für alle Mitspieler sichtbar. Danach werden die temporären Marker gelöscht.</p>
+      <p class="micro">Fangen: Hunter stellt eine Anfrage; der Runner bestätigt persönlich auf seinem Gerät. Nur Runner dürfen Fahrzeuge insgesamt höchstens 10 Minuten je Runde nutzen (Fahrzeugmodus manuell starten/stoppen). Runner, die GPS freiwillig ausschalten, scheiden sofort aus. Hunter können GPS jederzeit ohne Ausscheiden stoppen. Aus Sicherheitsgründen niemanden anfassen, bedrängen oder über Straßen verfolgen.</p><p class="micro">Runner → Hunter: GPS alle 5 Minuten. Hunter → Runner: 12-Minuten-Snapshot für 60 Sekunden, nur bei freiwillig aktivem Hunter-GPS. Ohne Hunter-GPS gibt es für diesen Hunter kein Radar-Signal. GPS wird nicht dauerhaft abgefragt; keine Live-Nähe-Warnung. Sonderaktionen lösen bei Bedarf eine einzelne Messung aus. Nach einem Drittel der Jagdzeit: Bonusziel für 2 unterdrückte Runner-Pings. Nur Runner benötigen GPS. Freiwilliges GPS-Abschalten während der Runde führt bei Runnern zum Ausscheiden; bei Verbindungsabbruch sind fünf Minuten für den Wiederbeitritt vorgesehen. Ein verspäteter Runner-Ping wird nach 65 Sekunden angemahnt und kann bis zum nächsten regulären Ping nachgereicht werden. Hunter-Radar ist freiwillig. Standortfreigabe ist jederzeit stoppbar. Sind alle Runner ausgeschieden, endet die Runde nach einer laufenden Fanganzeige.</p></details>
     </div>
-    <div class="panel mt" id="teamPanel">
+    <div class="panel mt" id="teamPanel" tabindex="-1">
       <div class="row-between"><div><div class="panel-title">Teamboard</div><div class="sub" id="teamHint">Spieler verschieben oder antippen.</div></div><span class="pill" id="hostBadge">HOST</span></div>
       <div class="teamboard"><div class="teamzone hunter" data-team="hunter"><div class="zone-title text-blue">● HUNTER <small> · Blau</small></div><div id="hunterCards"></div></div><div class="teamzone runner" data-team="runner"><div class="zone-title text-orange">● RUNNER <small> · Orange</small></div><div id="runnerCards"></div></div></div>
       <div class="bench" data-team="none"><h4>NOCH NICHT ZUGEWIESEN</h4><div id="benchCards"></div></div>
       <div id="wheelHostControl" class="wheel-host-control hidden"><button type="button" id="openWheel" class="btn primary block">◉ Glücksrad öffnen</button><p class="micro">Alle Spieler auf einem Rad. Mit dem Finger andrehen und danach den gezogenen Spieler einem Team zuweisen.</p></div>
-      <div id="pendingSection" class="hidden"><label class="label">Neue Beitrittsanfragen</label><div id="pendingList"></div></div>
     </div>
-    <div class="panel mt"><div class="panel-title">Karte & Startpunkt</div><div class="sub">Die Karte zeigt die gewählte Stadtgrenze, Stadtteilgrenze oder den Spielradius. Der Bonuspunkt muss an einem sicheren, öffentlichen Ort liegen.</div><div id="mapDock"></div>
+    <div class="panel mt" id="lobbyMapPanel"><div class="panel-title">Karte & Startpunkt</div><div class="sub">Die Karte zeigt die gewählte Stadtgrenze, Stadtteilgrenze oder den Spielradius. Der Bonuspunkt muss an einem sicheren, öffentlichen Ort liegen.</div><div id="mapDock"></div>
       <div class="map-actions" id="hostMapActions"><button id="setCenterGPS" class="btn tiny">Start = mein GPS</button><button id="pickCenter" class="btn tiny">Start auf Karte</button><button id="pickChallenge" class="btn tiny">Bonusziel setzen</button></div>
       <div id="mapInstructions" class="micro mt">Standort aktivieren, um deinen Punkt zu sehen.</div>
       <button id="gpsBtnLobby" class="btn block mt">◎ Eigenen Standort aktivieren</button>
     </div>
-    <div class="panel mt"><div id="readyText" class="sub mb">Mindestens ein Hunter und ein Runner werden benötigt.</div><button id="startGame" class="btn orange block">Jagd starten</button><button id="leaveLobby" class="btn block mt danger">Raum verlassen</button></div>
+    <button id="leaveLobby" class="btn block mt danger">Raum verlassen</button>
   </section>
   <section class="screen" id="gameScreen">
     <div class="game-headline"><div><span id="playRole" class="role-pill">TEAM</span><h2 id="phaseTitle">VORSPRUNG</h2><div class="sub" id="gameName">NIGHTSHIFT</div></div><div><div class="big-timer" id="timeLeft">60:00</div><div class="timer-sub" id="timeCaption">VERBLEIBEND</div></div></div>
     <div class="timeline"><div id="progressLine"></div></div>
-    <div class="stats"><div class="stat"><b id="nextPing">05:00</b><small>NÄCHSTER RUNNER-PING</small></div><div class="stat"><b id="nextScan">12:00</b><small>NÄCHSTER HUNTER-SCAN</small></div><div class="stat"><b id="geoState">AUS</b><small>MEIN GPS</small></div></div>
-    <div class="catch-panel hidden" id="capturePanel">
+    <div id="playStatus" class="play-status" role="status"></div>
+    <div id="roundSummary" class="panel round-summary" tabindex="-1" hidden>
+      <h3 class="panel-title">Eure Rundenbilanz</h3><p class="sub" id="finishDetail"></p>
+      <div class="result-stats"><div><strong id="remainingRunners">0</strong><span>Runner noch im Spiel</span></div><div><strong id="confirmedCatches">0</strong><span>Bestätigte Fänge</span></div></div>
+      <h4>Missionspunkte</h4><ol id="missionRanking" class="result-ranking"></ol>
+      <p id="resultArcade" class="sub" hidden></p>
+      <button type="button" id="summaryExit" class="btn primary block mt">Zur Startseite</button>
+    </div>
+    <div id="liveGame">
+      <nav class="mode-switch game-nav" aria-label="Spielansicht" id="gameNav">
+        <button type="button" aria-controls="fieldPane" aria-pressed="true">Spielfeld</button>
+        <button type="button" aria-controls="teamPane" aria-pressed="false">Teamfunk</button>
+        <button type="button" id="arcadeNav" aria-controls="arcadePane" aria-pressed="false">Arcade</button>
+      </nav>
+      <div id="fieldPane" class="game-pane">
+        <div class="stats"><div class="stat"><b id="nextPing">05:00</b><small>NÄCHSTER RUNNER-PING</small></div><div class="stat"><b id="nextScan">12:00</b><small>NÄCHSTER HUNTER-SCAN</small></div><div class="stat"><b id="geoState">AUS</b><small>MEIN GPS</small></div></div>
+        <div id="outStatus" class="event-box hidden" role="status"><span class="event-spark">RUNDE BEENDET</span><h3>Du bist ausgeschieden</h3><p id="outReason">Du kannst die Runde weiter verfolgen, aber nicht mehr mitspielen.</p></div>
+        <div id="challengeBanner" class="event-box hidden"><span class="event-spark">✦ MITTERNACHTS-SIGNAL</span><h3 id="challengeHeadline">BONUSZIEL AKTIV</h3><p id="challengeInfo">Der erste Runner im Zielkreis erhält zwei geheime Ping-Runden.</p><div class="scan-list" id="challengeMeta"></div><button id="claimBonusGPS" class="btn orange block mt hidden" type="button">Bonusziel erreicht · GPS prüfen</button></div>
+        <div id="gameMapDock"></div>
+        <div class="catch-panel hidden" id="capturePanel">
       <div class="panel-title">Runner gefangen?</div>
       <div class="sub">Wähle den Runner, den du persönlich erreicht hast. Er muss den Fang selbst bestätigen. Kein Festhalten oder körperlicher Kontakt.</div>
       <select class="field catch-select" id="captureTarget" aria-label="Gefangenen Runner auswählen"></select>
       <button class="btn orange block" type="button" id="captureBtn">Fangbestätigung anfragen</button>
       <div id="captureHint" class="micro mt"></div>
     </div>
-    <div id="gameMapDock"></div><div class="panel mt" id="missionPerkPanel"><div class="row-between"><div><div class="ns-kicker">NIGHTSHIFT / HAUPTRUNDE</div><div class="panel-title">Deine Vorteile</div></div><div class="stat"><b id="missionPoints">0</b><small>MISSIONSPUNKTE</small></div></div><p class="sub" id="missionPerkStatus"></p><button type="button" class="btn block mt" id="missionPauseBtn" disabled>Auszeit-Joker einsetzen</button><p class="sub mt" id="missionPauseList" role="status"></p><div id="missionRanking" class="arc-bonus-line" hidden></div><p class="micro">Missionspunkte zählen getrennt von Arcade: 3 für erfülltes Hauptziel (Hunter: mindestens ein bestätigter Fang, Runner: regulär im Spiel geblieben), 2 für regulären Rundenabschluss, plus persönliche Boni. Sicherheitsregeln gelten immer.</p></div><div class="panel mt ns-duel" id="duelPanel"><div class="ns-duel-head"><div><div class="ns-kicker">NIGHTSHIFT / SIDE QUEST</div><div class="panel-title" id="duelTitle">Night Arcade</div></div><span class="pill" id="duelClock">BEREIT</span></div><div class="ns-duel-score"><div><small>HUNTER</small><b id="duelHunter">0</b></div><span>VS</span><div><small>RUNNER</small><b id="duelRunner">0</b></div></div><p class="sub">Freiwilliges Minispiel. Nur im sicheren Stand spielen, niemals beim Laufen oder Fahren. Keine Einsätze, kein Echtgeld. Gewinne persönliche Zufallsvorteile für die Hauptrunde.</p><div class="ns-event-stage" id="duelStage" aria-label="Spielanzeige"></div><div class="ns-duel-question" id="duelQuestion"></div><div class="ns-duel-options" id="duelOptions"></div><p class="sub" id="duelStatus" role="status"></p><div id="duelBonus" class="arc-bonus-line" hidden></div></div>
-    <div id="outStatus" class="event-box hidden" role="status"><span class="event-spark">RUNDE BEENDET</span><h3>Du bist ausgeschieden</h3><p id="outReason">Du kannst die Runde weiter verfolgen, aber nicht mehr mitspielen.</p></div>
-    <div class="catch-panel hidden" id="vehiclePanel">
+        <div class="catch-panel hidden" id="vehiclePanel">
       <div class="panel-title">Fahrzeugregel · 10 Minuten gesamt</div>
       <div class="vehicle-clock" id="vehicleClock">10:00</div>
       <div class="vehicle-detail" id="vehicleDetail">Fahrzeugzeit wird für die gesamte Runde zusammengerechnet.</div>
       <button type="button" class="btn block mt" id="vehicleBtn">Fahrzeugzeit starten</button>
       <p class="micro">Selbstauskunft: Die App kann nicht sicher feststellen, ob du in einem Fahrzeug sitzt. Auch Mitfahren zählt. Geräte während der Fahrt nicht bedienen.</p>
     </div>
-    <div class="panel mt"><div class="panel-title">Spielmeldungen</div><div class="sub">Bestätigte Fänge und Ausscheiden werden an alle verbundenen Spieler gemeldet.</div><div class="catch-feed" id="catchFeed"><p>Noch keine Meldungen.</p></div><button class="btn block mt" type="button" id="systemNotifyBtn">Handy-Mitteilungen aktivieren</button><p class="micro">Systemmeldungen funktionieren nur bei erlaubten Benachrichtigungen und solange die App verbunden läuft. Für echte Push-Nachrichten bei geschlossener App ist ein Server nötig.</p></div>
-    <div class="panel live-actions mt" id="livePanel"><div class="live-caption"><span>Live-Reaktionen</span><span class="sub">Für alle sichtbar · ohne Standortdaten</span></div>
+        <div class="panel mt"><div class="row-between"><div><div class="panel-title">Kartensteuerung</div><div class="sub" id="roleHelp">Dein Standort bleibt kontrollierbar.</div></div><button id="soundBtn" class="btn tiny">Ton: An</button></div><div class="controls mt"><button id="gpsBtnGame" class="btn">◎ GPS aktivieren</button><button id="centerOnMe" class="btn">⌖ Zentrieren</button><button id="enableCompass" class="btn">➤ Richtung</button></div><div class="map-legend">➤ Blauer Pfeil: deine eigene Bewegungs- oder Blickrichtung. Antippen eines freigegebenen Spieler-Pings zoomt auf dessen letzte Momentaufnahme, nicht auf einen Live-Standort.</div><div id="gameInfo" class="micro mt">Hunter sehen ausschließlich zeitversetzte und anonyme Runner-Punkte. Standortfreigabe ist jederzeit stoppbar.</div></div>
+      </div>
+      <div id="teamPane" class="game-pane" hidden>
+        <div class="panel live-actions mt" id="livePanel"><div class="live-caption"><span>Live-Reaktionen</span><span class="sub">Für alle sichtbar · ohne Standortdaten</span></div>
       <div class="emoji-buttons" id="emojiButtons" aria-label="Live-Emoji senden"><button type="button" data-react="❤️" aria-label="Herz senden">❤️</button><button type="button" data-react="😂" aria-label="Lachen senden">😂</button><button type="button" data-react="🔥" aria-label="Feuer senden">🔥</button><button type="button" data-react="👏" aria-label="Applaus senden">👏</button><button type="button" data-react="😱" aria-label="Überraschung senden">😱</button><button type="button" data-react="👀" aria-label="Augen senden">👀</button></div>
       <div id="mockPanel" class="mock-panel hidden"><div class="live-caption">Mock-Sound <span id="mockStatus" class="sub">Unbegrenzt · bereit</span></div><div class="row">
         <select id="mockSoundSelect" class="field" aria-label="Mock-Sound auswählen"><option value="whistle">Pfeifen</option><option value="steps">Schritte</option><option value="beacon">Signalton</option><option value="horror-horn">Horror-Horn</option></select>
@@ -676,17 +733,29 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
         <small class="mock-note">Nur Runner: Dein echter GPS-Punkt erscheint beim Hunter für 3 Sekunden. Unbegrenzt nutzbar, 3 Sekunden Abstand. Erfordert aktives, genaues GPS.</small>
       </div>
     </div>
-    <div class="panel mt hidden" id="voicePanel"><div class="panel-title">Team-Funk · Sprachnachrichten</div><div class="sub">Nur dein Team erhält die Nachricht. Maximal 8 Sekunden. Mikrofon nur während der Aufnahme.</div><button id="voiceRecord" type="button" class="btn blue block mt">Sprachnachricht aufnehmen</button><div id="voiceStatus" class="micro mt" role="status"></div><div id="voiceFeed" class="catch-feed"></div></div><div id="reactionStream" class="reaction-stream" aria-hidden="true"></div>
-    <div id="challengeBanner" class="event-box hidden"><span class="event-spark">✦ MITTERNACHTS-SIGNAL</span><h3 id="challengeHeadline">BONUSZIEL AKTIV</h3><p id="challengeInfo">Der erste Runner im Zielkreis erhält zwei geheime Ping-Runden.</p><div class="scan-list" id="challengeMeta"></div><button id="claimBonusGPS" class="btn orange block mt hidden" type="button">Bonusziel erreicht · GPS prüfen</button></div>
-    <div class="panel mt"><div class="row-between"><div><div class="panel-title">Taktik-Hub</div><div class="sub" id="roleHelp">Dein Standort bleibt kontrollierbar.</div></div><button id="soundBtn" class="btn tiny">Ton: An</button></div><div class="controls mt"><button id="gpsBtnGame" class="btn">◎ GPS aktivieren</button><button id="centerOnMe" class="btn">⌖ Zentrieren</button><button id="enableCompass" class="btn">➤ Richtung</button></div><div class="map-legend">➤ Blauer Pfeil: deine eigene Bewegungs- oder Blickrichtung. Antippen eines freigegebenen Spieler-Pings zoomt auf dessen letzte Momentaufnahme, nicht auf einen Live-Standort.</div><div id="gameInfo" class="micro mt">Hunter sehen ausschließlich zeitversetzte und anonyme Runner-Punkte. Standortfreigabe ist jederzeit stoppbar.</div><button id="endGame" class="btn block danger mt hidden">Spiel für alle beenden</button><button id="exitGame" class="btn block mt">Spiel verlassen</button></div>
+    <div class="panel mt hidden" id="voicePanel"><div class="panel-title">Team-Funk · Sprachnachrichten</div><div class="sub">Nur dein Team erhält die Nachricht. Maximal 8 Sekunden. Mikrofon nur während der Aufnahme.</div><button id="voiceRecord" type="button" class="btn blue block mt">Sprachnachricht aufnehmen</button><div id="voiceStatus" class="micro mt" role="status"></div><div id="voiceFeed" class="catch-feed"></div></div>
+      <div class="panel mt"><div class="panel-title">Spielmeldungen</div><div class="sub">Bestätigte Fänge und Ausscheiden werden an alle verbundenen Spieler gemeldet.</div><div class="catch-feed" id="catchFeed"><p>Noch keine Meldungen.</p></div><button class="btn block mt" type="button" id="systemNotifyBtn">Handy-Mitteilungen aktivieren</button><p class="micro">Systemmeldungen funktionieren nur bei erlaubten Benachrichtigungen und solange die App verbunden läuft. Für echte Push-Nachrichten bei geschlossener App ist ein Server nötig.</p></div>
+
+      </div>
+      <div id="arcadePane" class="game-pane" hidden>
+        <div class="panel mt" id="missionPerkPanel"><div class="row-between"><div><div class="ns-kicker">NIGHTSHIFT / HAUPTRUNDE</div><div class="panel-title">Deine Vorteile</div></div><div class="stat"><b id="missionPoints">0</b><small>MISSIONSPUNKTE</small></div></div><p class="sub" id="missionPerkStatus"></p><button type="button" class="btn block mt" id="missionPauseBtn" disabled>Auszeit-Joker einsetzen</button><p class="sub mt" id="missionPauseList" role="status"></p><p class="micro">Missionspunkte zählen getrennt von Arcade: 3 für erfülltes Hauptziel (Hunter: mindestens ein bestätigter Fang, Runner: regulär im Spiel geblieben), 2 für regulären Rundenabschluss, plus persönliche Boni. Sicherheitsregeln gelten immer.</p></div><div class="panel mt ns-duel" id="duelPanel"><div class="ns-duel-head"><div><div class="ns-kicker">NIGHTSHIFT / SIDE QUEST</div><div class="panel-title" id="duelTitle">Night Arcade</div></div><span class="pill" id="duelClock">BEREIT</span></div><div class="ns-duel-score"><div><small>HUNTER</small><b id="duelHunter">0</b></div><span>VS</span><div><small>RUNNER</small><b id="duelRunner">0</b></div></div><p class="sub">Freiwilliges Minispiel. Nur im sicheren Stand spielen, niemals beim Laufen oder Fahren. Keine Einsätze, kein Echtgeld. Gewinne persönliche Zufallsvorteile für die Hauptrunde.</p><div class="ns-event-stage" id="duelStage" aria-label="Spielanzeige"></div><div class="ns-duel-question" id="duelQuestion"></div><div class="ns-duel-options" id="duelOptions"></div><p class="sub" id="duelStatus" role="status"></p><div id="duelBonus" class="arc-bonus-line" hidden></div></div>
+      </div>
+      <button id="endGame" class="btn block danger mt hidden">Spiel für alle beenden</button><button id="exitGame" class="btn block mt">Spiel verlassen</button>
+    </div>
+    <div id="reactionStream" class="reaction-stream" aria-hidden="true"></div>
     <div class="footerline">BLEIB AUF ÖFFENTLICHEN WEGEN · KEIN BETRETEN PRIVATER FLÄCHEN</div>
   </section>
   <section class="screen" id="labScreen">
-    <div class="panel ns-lab-head"><div class="eyebrow">NIGHTSHIFT / LOCAL LAB</div><h2>Mission Control</h2><p class="sub">Alle Tests laufen nur auf diesem Gerät. Keine echte Lobby, kein GPS, keine Nachrichten an Mitspieler.</p><div class="two mt"><button type="button" class="btn" id="labAudio">Audio &amp; Effekte</button><button type="button" class="btn danger" id="labExit">Testraum verlassen</button></div></div>
+    <div class="panel ns-lab-head"><h2 id="labTitle">Mission Control</h2><p class="sub" id="labIntro">Alle Tests laufen nur auf diesem Gerät. Keine echte Lobby, kein GPS, keine Nachrichten an Mitspieler.</p><div class="two mt"><button type="button" class="btn" id="labAudio">Audio &amp; Effekte</button><button type="button" class="btn danger" id="labExit">Testraum verlassen</button></div></div>
     <div class="panel mt" id="nsScenario"><div class="ns-kicker">01 / SPIELSIMULATION</div><div class="panel-title">Eine vollständige Testrunde</div><p class="sub">Fiktive Spieler und schematische Karte. Kein echtes GPS, kein Mikrofon, keine Verbindung zu Mitspielern.</p>
 <div class="ns-tabs" id="nsRole"><button class="btn selected" data-role="host">Host</button><button class="btn" data-role="hunter">Hunter</button><button class="btn" data-role="runner">Runner</button></div>
 <p class="sub" id="nsPerspective"></p><div class="ns-metrics"><div class="stat"><b id="nsPhase">Lobby</b><small>PHASE</small></div><div class="stat"><b id="nsTime">60:00</b><small>RESTZEIT</small></div><div class="stat"><b id="nsGps">AUS</b><small>TEST-GPS</small></div></div>
 <div class="row-between"><span class="pill" id="nsConnection">LOKAL · VERBUNDEN</span><span class="pill" id="nsCamo">TARNUNG · 0</span></div><div class="ns-map" id="nsMap" data-effect="" role="img" aria-label="Schematische Testkarte ohne echte Standorte"><svg viewBox="0 0 400 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="nsGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#395370" stroke-width=".65"/></pattern></defs><rect width="400" height="232" fill="url(#nsGrid)"/><g fill="none" stroke="#3f5873" stroke-width="7" opacity=".8"><path d="M-10 55L110 95L230 30L410 80M-10 192L95 154L230 180L410 125M90 -10L125 232M305 -10L275 232"/></g><circle id="nsBoundary" cx="200" cy="116" r="87" fill="#347bc41a" stroke="#76abf0" stroke-dasharray="5 4"/><g class="ns-sweep"><path d="M200 116L200 24A92 92 0 0 1 265 51Z" fill="#8ecbff55"/></g><g id="nsOwn" opacity="0"><circle cx="200" cy="116" r="10" fill="#eef6ff" stroke="#102944" stroke-width="3"/><circle class="ns-signal" cx="200" cy="116" r="14" fill="none" stroke="#eef6ff"/></g><g id="nsHunter" class="ns-marker" opacity=".15"><circle cx="105" cy="83" r="8" fill="#62b5ff" stroke="#fff" stroke-width="2"/><text x="118" y="86" fill="#b7ddff" font-size="11">H</text></g><g id="nsRunner" class="ns-marker" opacity=".15"><circle cx="283" cy="154" r="8" fill="#ffab61" stroke="#fff" stroke-width="2"/><text x="296" y="157" fill="#ffd4aa" font-size="11">R</text></g><g class="ns-bonus"><path d="M255 69l8 11-8 11-8-11z" fill="#c6a7ff" stroke="#fff" stroke-width="1.5"/></g></svg><span class="ns-map-label">SIMULATION · KEIN LIVE-GPS</span></div>
+<div class="practice-guide" id="practiceGuide" hidden>
+  <div id="practiceStep" class="sub"></div>
+  <h3 id="practiceTitle"></h3><p id="practiceText"></p>
+  <button type="button" id="practiceNext" class="btn primary block"></button>
+</div>
 <div class="ns-tabs" id="nsTabs"><button class="btn selected" data-tab="lobby">Lobby</button><button class="btn" data-tab="game">Spielablauf</button><button class="btn" data-tab="map">Karte &amp; GPS</button><button class="btn" data-tab="comms">Funk &amp; Netzwerk</button><button class="btn" data-tab="rules">Regeln &amp; Ende</button></div>
 <div id="nsControls" class="lab-grid"></div><div id="nsOptions"></div><div id="nsRoster" class="ns-roster"></div><div class="two mt"><button class="btn primary" id="nsReset">Simulation zurücksetzen</button><button class="btn" id="nsClear">Protokoll leeren</button></div><div class="panel-title mt">Ereignisprotokoll</div><div class="ns-log" id="nsLog" role="log" aria-live="polite"></div></div>
 <div class="panel mt ns-duel" id="duelLabPanel"><div class="ns-duel-head"><div><div class="ns-kicker">NIGHTSHIFT / SIDE QUEST</div><div class="panel-title" id="duelLabTitle">Night Arcade</div></div><span class="pill" id="duelLabClock">BEREIT</span></div><div class="ns-duel-score"><div><small>HUNTER</small><b id="duelLabHunter">0</b></div><span>VS</span><div><small>RUNNER</small><b id="duelLabRunner">0</b></div></div><p class="sub">Freiwilliges Minispiel. Nur im sicheren Stand spielen, niemals beim Laufen oder Fahren. Keine Einsätze, kein Echtgeld. Gewinne persönliche Zufallsvorteile für die Hauptrunde.</p><div class="ns-event-stage" id="duelLabStage" aria-label="Spielanzeige"></div><div class="ns-duel-question" id="duelLabQuestion"></div><div class="ns-duel-options" id="duelLabOptions"></div><p class="sub" id="duelLabStatus" role="status"></p><div id="duelLabBonus" class="arc-bonus-line" hidden></div><div class="lab-grid mt"><label class="label" for="duelLabType">Event auswählen</label><select class="field" id="duelLabType"><option value="mind">Mind Clash</option><option value="roulette">Night Roulette</option><option value="dice">Dice Clash</option><option value="slots">Lucky Reels</option><option value="cards">Card Flip</option><option value="code">Code Breaker</option><option value="symbols">Symbol Rush</option><option value="words">Word Scramble</option><option value="odd">Odd One Out</option><option value="memory">Memory Vault</option></select><button class="btn primary" id="duelLabStart">Event starten</button><button class="btn" id="duelLabOther">Gegenteam antwortet</button><button class="btn" id="duelLabEnd">Duell auswerten</button><button class="btn" id="duelLabReset">Punkte zurücksetzen</button><button type="button" class="btn" id="duelLabReward">Zufallsvorteil testen</button><button type="button" class="btn" id="duelLabPopup">Zwischenevent-Anzeige testen</button><button type="button" class="btn" id="duelLabUsePause">Auszeit-Joker testen</button><button type="button" class="btn" id="duelLabUseShield">Fangschutz testen</button></div></div><div class="panel mt"><div class="ns-kicker">02 / EINZELTESTS</div><div class="panel-title">Effekte schnell finden</div><input class="field ns-search" type="search" id="nsSearch" placeholder="z. B. Radar, Fang, Countdown" aria-label="Einzeltests durchsuchen"><div class="sub" id="nsCount">Alle Einzeltests sichtbar.</div></div>
@@ -794,7 +863,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     roomCode:'',roomName:'',myName:'',preferredRole:'hunter',myId:'',players:[],
     phase:'lobby',settings:{radiusKm:10,durationMin:60,headstartMin:5,center:null,mode:'radius',area:null},
     challengePoint:null,challengeOpen:false,challengeWinner:null,challengeUntil:0,challengeTriggered:false,
-    startAt:0,chaseAt:0,endAt:0,clockOffset:0,phaseVersion:0,
+    startAt:0,chaseAt:0,endAt:0,finishedAt:0,finishReason:'',clockOffset:0,phaseVersion:0,
     radiusCircle:null,centerMarker:null,challengeMarker:null,ownMarker:null,map:null,pickMode:'',
     areaGeometry:null,areaKey:'',areaLayer:null,areaLayerKey:'',areaPromise:null,areaSearchBusy:false,
     gpsHeading:null,compassHeading:null,compassEnabled:false,
@@ -819,7 +888,15 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   const fmt=ms=>{const sec=Math.max(0,Math.ceil(ms/1000));const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
   const relative=t=>{const sec=Math.max(0,Math.floor((now()-t)/1000));return sec<60?'gerade eben':`vor ${Math.floor(sec/60)} Min.`};
   const randCode=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';const bits=new Uint8Array(4);crypto.getRandomValues(bits);return Array.from(bits,n=>a[n%a.length]).join('')};
-  const setScreen=id=>{document.querySelectorAll('.screen').forEach(e=>{e.classList.toggle('active',e.id===id);if(e.id===id)e.querySelectorAll('.panel,.catch-panel').forEach((p,i)=>p.style.setProperty('--ns-delay',Math.min(i,5)*45+'ms'))});window.scrollTo({top:0,behavior:'instant'});setTimeout(()=>S.map?.invalidateSize(),220)};
+  function setScreen(id){
+    const target=$(id);
+    if(target.classList.contains('active'))return false;
+    document.querySelector('.screen.active')?.classList.remove('active');
+    target.classList.add('active');
+    target.querySelectorAll('.panel,.catch-panel').forEach((panel,i)=>panel.style.setProperty('--ns-delay',Math.min(i,5)*45+'ms'));
+    window.scrollTo({top:0,behavior:'instant'});
+    return true;
+  }
   const connection=(msg,on=false)=>{$('connectionText').textContent=msg;$('connectionLight').classList.toggle('on',on)};
   const notify=(head,detail='',sound=false)=>{const el=document.createElement('div');el.className='toast';const b=document.createElement('strong');b.textContent=head;el.append(b,document.createTextNode(detail));$('notifications').prepend(el);if(sound)cueFromMessage(head,detail);if(navigator.vibrate&&sound)navigator.vibrate([55,35,55]);setTimeout(()=>{el.classList.add('off');setTimeout(()=>el.remove(),300)},4800)};
 
@@ -1352,8 +1429,40 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   $('fxVoiceTest').addEventListener('click',()=>voiceCue($('fxVoiceChoice').value,true));
   syncFxControls();
 
-  const ask=(title,description,actions,extra=null)=>{$('modalTitle').textContent=title;$('modalDescription').textContent=description;$('modalCustom').replaceChildren();if(extra)$('modalCustom').append(extra);$('modalButtons').replaceChildren();for(const a of actions){const b=document.createElement('button');b.className='btn '+(a.kind||'');b.textContent=a.label;b.onclick=()=>{if(!a.keep)closeModal();a.fn?.()};$('modalButtons').append(b)}$('modal').classList.add('open')};
-  const closeModal=()=>$('modal').classList.remove('open');
+  let modalOpener=null;
+  function ask(title,description,actions,extra=null){
+    if(!$('modal').classList.contains('open'))modalOpener=document.activeElement;
+    $('modalTitle').textContent=title;
+    $('modalDescription').textContent=description;
+    $('modalCustom').replaceChildren();
+    if(extra)$('modalCustom').append(extra);
+    const buttons=$('modalButtons');
+    buttons.replaceChildren();
+    for(const action of actions){
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='btn '+(action.kind||'');
+      button.textContent=action.label;
+      button.onclick=()=>{if(!action.keep)closeModal();action.fn?.()};
+      buttons.append(button);
+    }
+    $('modal').classList.add('open');
+    (extra?.matches('input')?extra:buttons.querySelector('button:not(.danger)')||buttons.firstElementChild)?.focus();
+  }
+  function closeModal(){
+    if(!$('modal').classList.contains('open'))return;
+    $('modal').classList.remove('open');
+    if(modalOpener?.isConnected)modalOpener.focus({preventScroll:true});
+    modalOpener=null;
+  }
+  $('modal').addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();closeModal();return}
+    if(event.key!=='Tab')return;
+    const controls=$('modal').querySelectorAll('input:not(:disabled),button:not(:disabled)');
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+  });
   const safeSend=(conn,obj)=>{try{if(conn?.open)conn.send(obj);return!!conn?.open}catch{return false}};
   const hostSend=(obj)=>{if(S.host){onHostData({peer:S.myId},obj);return true}return safeSend(S.conn,obj)};
   const sendTo=(id,obj)=>id===S.myId?receiveHostMessage(obj):safeSend(S.clients.get(id),obj);
@@ -1362,12 +1471,18 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   function renderResume(){const x=readResume();$('resumeBtn').classList.toggle('hidden',!x);if(x)$('resumeBtn').textContent='Wieder verbinden · '+x.code}
   function saveResume(){if(S.host||!S.approved||!validToken(S.token)||!S.roomCode||S.phase==='ended'||S.leaving)return;try{localStorage.setItem(RESUME_KEY,JSON.stringify({token:S.token,code:S.roomCode,name:S.myName,preference:S.preferredRole,gps:S.gpsWanted&&S.gpsVerified,expires:Math.max(Date.now()+RECONNECT_MS,(S.endAt||Date.now()+3600000)+RECONNECT_MS)}))}catch{}}
   function forgetResume(){try{localStorage.removeItem(RESUME_KEY);sessionStorage.removeItem(PENDING_PING_KEY)}catch{}renderResume()}
-  function storePending(){try{if(S.pendingPing)sessionStorage.setItem(PENDING_PING_KEY,JSON.stringify(S.pendingPing));else sessionStorage.removeItem(PENDING_PING_KEY)}catch{}}
+  function storePending(){
+    try{
+      if(S.pendingPing){sessionStorage.setItem(PENDING_PING_KEY,JSON.stringify(S.pendingPing));return}
+      const saved=JSON.parse(sessionStorage.getItem(PENDING_PING_KEY)||'null');
+      if(saved&&saved.token===S.token&&saved.code===S.roomCode)sessionStorage.removeItem(PENDING_PING_KEY);
+    }catch{}
+  }
   function readPending(){try{const x=JSON.parse(sessionStorage.getItem(PENDING_PING_KEY)||'null');return x&&x.code===S.roomCode&&x.token===S.token&&Date.now()-x.pos?.at<RECONNECT_MS?x:null}catch{return null}}
   function acknowledgePing(slot,round){if(round!==S.chaseAt||!Number.isInteger(slot))return;S.pingAckRound=round;S.pingAck=Math.max(S.pingAck,slot);if(S.pendingPing?.round===round&&S.pendingPing.slot<=slot){S.pendingPing=null;storePending()}}
   function scheduleReconnect(){if(S.host||S.leaving||!S.roomCode||!S.approved||S.phase==='ended')return;S.reconnectAt=Date.now()+2500;connection('RECONNECT');}
   function reconnectTick(){if(!S.reconnectAt||S.reconnectAt>Date.now()||S.reconnectBusy||S.host||S.leaving)return;if(S.conn){S.reconnectAt=0;return}S.reconnectAt=0;S.reconnectBusy=true;(async()=>{try{if(!S.peer||S.peer.destroyed)await initPeer();if(S.peer.disconnected){S.peer.reconnect();scheduleReconnect();return}connectHost(true)}catch{scheduleReconnect()}finally{S.reconnectBusy=false}})()}
-  async function resumeRoom(){const x=readResume();if(!x||S.joining||S.peer||lab.active)return;S.joining=true;S.host=false;S.leaving=false;S.roomCode=x.code;S.myName=x.name;S.preferredRole=x.preference;S.token=x.token;S.gpsWanted=!!x.gps;S.gpsVerified=!!x.gps;$('privacyConsent').checked=!!x.gps;S.approved=true;S.pendingPing=readPending();$('myName').value=x.name;$('joinCode').value=x.code;try{S.myId=await initPeer();connectHost(true);showRoom()}catch{scheduleReconnect();showRoom()}finally{S.joining=false}}
+  async function resumeRoom(){const x=readResume();if(!x||S.joining||S.peer||lab.active)return;S.joining=true;S.host=false;S.leaving=false;S.roomCode=x.code;S.myName=x.name;choosePreference(x.preference);S.token=x.token;S.gpsWanted=!!x.gps;S.gpsVerified=!!x.gps;$('privacyConsent').checked=!!x.gps;S.approved=true;S.pendingPing=readPending();$('myName').value=x.name;$('joinCode').value=x.code;try{S.myId=await initPeer();connectHost(true);showRoom()}catch{scheduleReconnect();showRoom()}finally{S.joining=false}}
   const getSettingsPublic=()=>({...S.settings,center:S.settings.center?{...S.settings.center}:null,area:S.settings.area?{...S.settings.area}:null});
 
 
@@ -1387,7 +1502,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     {id:'objective',title:'Missionsbonus',description:'+3 persönliche Missionspunkte bei erfülltem Hauptziel deiner Rolle.'},
     {id:'boost',title:'Missions-Boost',description:'+2 persönliche Missionspunkte für die Hauptrundenwertung.'}
   ]);
-  function newDuelState(){return {enabled:true,types:EVENT_KEYS.slice(),bag:[],interval:DUEL_INTERVAL,next:0,seq:0,score:{hunter:0,runner:0},personal:new Map(),round:null,last:null}}
+  function newDuelState(){return {enabled:true,types:EVENT_KEYS.slice(),bag:[],interval:DUEL_INTERVAL,next:0,seq:0,score:{hunter:0,runner:0},personal:new Map(),round:null,last:null,lastAnswers:new Map()}}
   function personalPerks(state,id){
     if(!state.personal.has(id))state.personal.set(id,{shield:0,break:0,finish:0,objective:0,points:0,pauseUntil:0});
     return state.personal.get(id);
@@ -1468,6 +1583,11 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     for(const [id,choice] of r.votes){const role=r.eligible.get(id);if(!stats[role])continue;stats[role].total++;if(choice===r.answer)stats[role].correct++}
     const h=stats.hunter,n=stats.runner;let winner='none';
     if(h.total&&n.total&&(h.correct||n.correct)){const diff=h.correct*n.total-n.correct*h.total;winner=diff>0?'hunter':diff<0?'runner':'tie';if(winner==='tie'){state.score.hunter++;state.score.runner++}else state.score[winner]+=2}
+    state.lastAnswers.clear();
+    for(const id of r.eligible.keys()){
+      const feedback=!r.votes.has(id)?'skipped':r.votes.get(id)===r.answer?'correct':'incorrect';
+      state.lastAnswers.set(id,feedback);
+    }
     const rewards=[],used=[];
     const participants=[...r.votes.keys()].filter(id=>r.eligible.has(id));
     const correct=participants.filter(id=>r.votes.get(id)===r.answer);
@@ -1476,7 +1596,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     state.last={winner,stats,solution:r.choices[r.answer],id:r.id,type:r.type,reveal,rewards,used};state.round=null;return state.last;
   }
   function duelPublic(state,id,t=Date.now(),players=null){
-    const r=state.round;return {enabled:state.enabled,next:state.next,score:{...state.score},personal:{...(state.personal.get(id)||{shield:0,break:0,finish:0,objective:0,points:0,pauseUntil:0})},ranking:players?players.filter(p=>['hunter','runner'].includes(p.role)).map(p=>({name:p.name,role:p.role,score:missionMainScore(p,players,state.personal.get(p.id),true)})).sort((a,b)=>b.score-a.score):null,last:state.last?{...state.last,rewards:state.last.rewards.filter(x=>x.playerId===id),rewardAwarded:state.last.rewards.length>0}:null,round:r?{id:r.id,type:r.type,prompt:r.prompt,choices:t<r.readyAt||ARCADE_INPUTS.has(r.type)?[]:r.choices.slice(),stage:t<r.readyAt?r.preview:r.stage,readyAt:r.readyAt,until:r.until,eligible:r.eligible.has(id),vote:r.votes.has(id)?r.votes.get(id):null}:null};
+    const r=state.round;return {enabled:state.enabled,next:state.next,score:{...state.score},personal:{...(state.personal.get(id)||{shield:0,break:0,finish:0,objective:0,points:0,pauseUntil:0})},ranking:players?players.filter(p=>['hunter','runner'].includes(p.role)).map(p=>({id:p.id,name:p.name,role:p.role,score:missionMainScore(p,players,state.personal.get(p.id),true)})).sort((a,b)=>b.score-a.score):null,last:state.last?{...state.last,feedback:state.lastAnswers.get(id)||null,rewards:state.last.rewards.filter(x=>x.playerId===id),rewardAwarded:state.last.rewards.length>0}:null,round:r?{id:r.id,type:r.type,prompt:r.prompt,choices:t<r.readyAt||ARCADE_INPUTS.has(r.type)?[]:r.choices.slice(),stage:t<r.readyAt?r.preview:r.stage,readyAt:r.readyAt,until:r.until,eligible:r.eligible.has(id),vote:r.votes.has(id)?r.votes.get(id):null}:null};
   }
 
   const arcadeDrafts=new Map(),arcadeRevealTimers=new Map(),arcadeResultAt=new Map(),arcadeRole=prefix=>prefix==='duelLab'?(sim.role==='runner'?'runner':'hunter'):S.myId;
@@ -1687,7 +1807,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     arcPopupTimer=setTimeout(closeArcPopup,7000);
   }
   $('arcPopupClose').onclick=closeArcPopup;
-  $('arcPopupGo').onclick=()=>{const panel=$(arcPopupPrefix+'Panel');closeArcPopup();if(panel?.isConnected)panel.scrollIntoView({block:'start',behavior:arcMotion()?'smooth':'auto'})};
+  $('arcPopupGo').onclick=()=>{const panel=$(arcPopupPrefix+'Panel');closeArcPopup();if(arcPopupPrefix==='duel'&&S.phase!=='ended')showGamePane('arcadePane');if(panel?.isConnected)panel.scrollIntoView({block:'start',behavior:arcMotion()?'smooth':'auto'})};
   const arcTeamLabel=role=>role==='hunter'?'Hunter':'Runner';
   function arcEventAnnouncement(prefix,view,r,active,revealing){
     const key=r&&active?'event:'+r.id:view.last&&!revealing?'reward:'+view.last.id:null;
@@ -1738,7 +1858,6 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     $('missionPauseBtn').textContent=left>0?'Auszeit aktiv · '+fmt(left):'Auszeit-Joker einsetzen';
     const paused=S.players.filter(x=>missionPauseActive(x)&&!x.disqualified).map(x=>x.name);
     $('missionPauseList').textContent=paused.length&&!ended?'Spielpause: '+paused.join(', ')+' · bitte nicht verfolgen.':'';
-    const ranking=$('missionRanking'),data=ended&&Array.isArray(view?.ranking)?view.ranking:[],key=JSON.stringify(data);if(ranking.dataset.key!==key){ranking.dataset.key=key;ranking.replaceChildren();ranking.hidden=!data.length;if(data.length){ranking.append(arcElement('strong','','Persönliche Hauptrundenwertung'));for(const p of data)ranking.append(arcElement('div','',p.name+' · '+arcTeamLabel(p.role)+' · '+p.score+' Punkte'))}}
   }
   $('missionPauseBtn').onclick=()=>{if(S.phase==='playing'&&!me()?.disqualified)hostSend({t:'mission-pause'})};
 
@@ -1752,19 +1871,66 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     const revealKey=view.last&&chanceEvents.has(view.last.type)?view.last.id+':'+view.last.type:null;let revealState=arcadeResultAt.get(prefix);if(revealKey&&revealState?.key!==revealKey){revealState={key:revealKey,at:Date.now()};arcadeResultAt.set(prefix,revealState)}if(!revealKey)arcadeResultAt.delete(prefix);const revealing=!!revealKey&&(view.last.type==='roulette'?rouletteResults.get(prefix)?.pending===true:arcadeActionStates.get(prefix)?.pending===true);
     let question='',status='';
     if(r){question=r.prompt;status=memorizing?'15 Sekunden Vorschau · danach kannst du die Symbole selbst eingeben.':!active?'Auswertung läuft …':r.vote!==null?'Antwort gespeichert. Auswertung folgt für beide Teams.':!canPlay||!r.eligible?'Du schaust dieses Event an.':chanceEvents.has(type)?'Kostenloser Zufallstipp · keine Einsätze, nur Teampunkte.':'Eine Antwort pro Spieler · Genauigkeit zählt, nicht Geschwindigkeit.'}
-    else if(view.last){const x=view.last,h=x.stats.hunter,n=x.stats.runner;question=x.winner==='hunter'?'Hunter gewinnen!':x.winner==='runner'?'Runner gewinnen!':x.winner==='tie'?'Unentschieden!':'Keine Wertung';status='Ergebnis: '+x.solution+' · Hunter '+h.correct+'/'+h.total+' · Runner '+n.correct+'/'+n.total+' richtig. '+(x.winner==='none'?'Ohne richtige Antwort gibt es keine regulären Siegpunkte. Ein persönlicher Vorteil wird dann unter den Teilnehmenden verlost.':'')}
+    else if(view.last){
+      const x=view.last,h=x.stats.hunter,n=x.stats.runner;
+      question=x.winner==='hunter'?'Hunter gewinnen!':x.winner==='runner'?'Runner gewinnen!':x.winner==='tie'?'Unentschieden!':'Keine Teampunkte';
+      const feedback={correct:'Deine Antwort war richtig.',incorrect:'Deine Antwort war falsch.',skipped:'Du hast diese Runde ausgelassen.'};
+      status=[feedback[x.feedback], 'Ergebnis: '+x.solution+' · Hunter '+h.correct+'/'+h.total+' · Runner '+n.correct+'/'+n.total+' richtig.'].filter(Boolean).join(' ');
+      if(x.winner==='none')status+=!h.total||!n.total?' Für Teampunkte müssen beide Teams mitspielen.':' Niemand hat richtig geantwortet.';
+    }
     else{question=playing?'Das nächste Event kommt automatisch.':'Night Arcade · separate Teamwertung';status='Zwei Punkte für das bessere Team, je ein Punkt bei Gleichstand. Keine Pflichtteilnahme. Ein teilnehmender Spieler erhält zusätzlich einen persönlichen Zufallsvorteil für die Hauptrunde.'}
     if(revealing){question=view.last?.type==='roulette'?'Roulette · Ergebnis aufdecken':'Das Ergebnis wird aufgedeckt …';status=view.last?.type==='roulette'?'Zieh das Rad an. Dein Schwung beeinflusst die Animation, nicht das gemeinsame Zufallsergebnis.':'Führe die Spielaktion aus oder nutze den Button. Das Zufallsergebnis ist für beide Teams gleich.'}
     if(prefix==='duel'&&S.phase==='ended'&&!revealing){const h=view.score.hunter,n=view.score.runner;question=h===n?'Night Arcade · Gleichstand':h>n?'Night Arcade · Hunter gewinnen':'Night Arcade · Runner gewinnen';status='Endstand der separaten Eventwertung. '+status}
-    $(prefix+'Question').textContent=question;$(prefix+'Status').textContent=status;renderArcBonus(prefix,view,revealing);arcEventAnnouncement(prefix,view,r,active,revealing);
+    $(prefix+'Question').textContent=question;if($(prefix+'Status').textContent!==status)$(prefix+'Status').textContent=status;renderArcBonus(prefix,view,revealing);arcEventAnnouncement(prefix,view,r,active,revealing);
     const pending=prefix==='duel'&&duelPending===r?.id;
     const key=JSON.stringify([r?.id,r?.type,r?.choices,r?.vote,active,memorizing,canPlay,r?.eligible,pending,arcadeRole(prefix)]);if(duelRendered.get(prefix)===key)return;duelRendered.set(prefix,key);
     const options=$(prefix+'Options');options.replaceChildren();if(!r||memorizing)return;
     arcControls(prefix,r,options,!active||!canPlay||!r.eligible||r.vote!==null||pending,onAnswer);
   }
+  function showGamePane(id){
+    if(id==='arcadePane'&&$('arcadeNav').hidden)id='fieldPane';
+    for(const button of $('gameNav').querySelectorAll('button')){
+      const pane=$(button.getAttribute('aria-controls'));
+      const selected=pane.id===id;
+      button.setAttribute('aria-pressed',String(selected));pane.hidden=!selected;
+    }
+    if(id==='fieldPane')requestAnimationFrame(()=>S.map?.invalidateSize({pan:false}));
+  }
+  $('gameNav').onclick=event=>{
+    const button=event.target.closest('button[aria-controls]');
+    if(!button)return;
+    const pinned=$('gameNav').getBoundingClientRect().top<=1;
+    showGamePane(button.getAttribute('aria-controls'));
+    if(pinned)$('gameNav').scrollIntoView({block:'start',behavior:'instant'});
+  };
+  function renderRoundSummary(view){
+    const runners=S.players.filter(p=>p.role==='runner');
+    $('remainingRunners').textContent=runners.filter(p=>!p.disqualified).length+' / '+runners.length;
+    $('confirmedCatches').textContent=runners.filter(p=>p.caughtBy).length;
+    const reasons={time:'Die Spielzeit ist abgelaufen.',host:'Der Host hat die Runde beendet.','runners-out':'Alle Runner sind ausgeschieden.'};
+    $('finishDetail').textContent=reasons[S.finishReason]||'Die Runde ist beendet.';
+    const ranking=$('missionRanking'),scores=view?.ranking||[],key=JSON.stringify(scores);
+    if(ranking.dataset.key!==key){
+      ranking.dataset.key=key;ranking.replaceChildren();
+      let rank=0;
+      scores.forEach((player,index)=>{
+        if(index===0||scores[index-1].score!==player.score)rank=index+1;
+        const row=arcElement('li'),playerLabel=arcElement('div');
+        playerLabel.append(arcElement('strong','',player.name+(player.id===S.myId?' · Du':'')),arcElement('small','',arcTeamLabel(player.role)));
+        row.append(arcElement('span','',rank+'.'),playerLabel,arcElement('strong','',player.score+' P.'));
+        ranking.append(row);
+      });
+    }
+    const arcade=$('resultArcade');
+    arcade.hidden=!view?.enabled;
+    if(view?.enabled)arcade.textContent='Night Arcade · Hunter '+view.score.hunter+' : '+view.score.runner+' Runner';
+  }
   function duelShow(){
     if(!S.approved)return;
     const view=S.host?duelPublic(duelHost,S.myId,Date.now(),S.phase==='ended'?S.players:null):duelView;
+    $('arcadeNav').hidden=!view?.enabled;
+    if(S.phase==='ended'){renderRoundSummary(view);return}
+    if(!view?.enabled&&!$('arcadePane').hidden)showGamePane('fieldPane');
     renderMissionPerks(view);duelRender('duel',view,now(),(id,choice)=>{if(!S.host){duelPending=id;if(!hostSend({t:'duel-answer',id,choice}))duelPending=null;duelShow();setTimeout(()=>{if(duelPending===id){duelPending=null;duelShow()}},4000)}else hostSend({t:'duel-answer',id,choice})},S.phase==='playing'&&!me()?.disqualified,S.phase==='playing');
   }
   function duelHostTick(t){
@@ -1788,36 +1954,169 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   $('duelLabReset').onclick=()=>{if(lab.active){arcPopupSeen.delete('duelLab');closeArcPopup();duelLab=newDuelState();duelRendered.delete('duelLab');eventStageRendered.delete('duelLab');arcadeDrafts.delete('duelLab');arcadeResultAt.delete('duelLab');rouletteGestures.delete('duelLab');rouletteResults.delete('duelLab');arcadeActionStates.delete('duelLab');duelLabShow()}};
 
   const snapshotFor=id=>({t:'snapshot',clock:Date.now(),code:S.roomCode,roomName:S.roomName,players:S.players.map(p=>({...p,offline:S.offlineSince.has(p.id),gpsReady:!!S.gpsStatus.get(p.id)?.on&&Date.now()-S.gpsStatus.get(p.id).at<GPS_STALE_MS})),phase:S.phase,
-    settings:getSettingsPublic(),startAt:S.startAt,chaseAt:S.chaseAt,endAt:S.endAt,duel:duelPublic(duelHost,id,Date.now(),S.phase==='ended'?S.players:null),
+    settings:getSettingsPublic(),startAt:S.startAt,chaseAt:S.chaseAt,endAt:S.endAt,finishedAt:S.finishedAt,finishReason:S.finishReason,duel:duelPublic(duelHost,id,Date.now(),S.phase==='ended'?S.players:null),
     challengeOpen:S.challengeOpen,challengeUntil:S.challengeUntil,challengeWinner:S.challengeWinner,
     challengePoint:(id===S.myId||(S.challengeOpen&&roleOf(id)==='runner'))?S.challengePoint:null,
     myId:id,hostId:S.players[0]?.id||S.myId});
   const sync=()=>{if(!S.host)return;for(const p of S.players){if(p.id!==S.myId)sendTo(p.id,snapshotFor(p.id))}if(S.approved)renderAll()};
   const attachPeerErrors=peer=>{
-    peer.on('error',e=>{if(e.type==='unavailable-id'&&S.host&&S.phase==='lobby'){notify('Raumcode bereits vergeben','Bitte den Raum erneut erstellen.');reset()}else{notify('Verbindungsproblem',e.message||String(e));connection('NETZFEHLER')}});
-    peer.on('disconnected',()=>{connection('SIGNAL OFF');notify('Signalisierung unterbrochen','Verbindung wird wiederhergestellt.');try{if(!peer.destroyed)peer.reconnect()}catch{}});
-    peer.on('open',()=>connection('VERBUNDEN',true));
+    peer.on('error',e=>{
+      if(S.peer!==peer||S.leaving)return;
+      if(e.type==='peer-unavailable'&&!S.host&&S.conn&&!S.approved){
+        failJoin('Dieser Raum ist nicht erreichbar. Prüfe den Code und ob der Host die Lobby geöffnet hat.');
+        return;
+      }
+      if(e.type==='unavailable-id'&&S.host&&S.phase==='lobby'){notify('Raumcode bereits vergeben','Bitte den Raum erneut erstellen.');reset()}else{notify('Verbindungsproblem',e.message||String(e));connection('NETZFEHLER')}});
+    peer.on('disconnected',()=>{if(S.peer!==peer||S.leaving)return;connection('SIGNAL OFF');notify('Signalisierung unterbrochen','Verbindung wird wiederhergestellt.');try{if(!peer.destroyed)peer.reconnect()}catch{}});
+    peer.on('open',()=>{if(S.peer===peer&&!S.leaving)connection('VERBUNDEN',true)});
   };
-  const initPeer=(id=null)=>new Promise((resolve,reject)=>{try{if(!window.Peer)throw Error('PeerJS konnte nicht geladen werden. Internetverbindung prüfen.');const p=new Peer(id,{debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});let settled=false;const timeout=setTimeout(()=>{if(!settled){settled=true;p.destroy();reject(Error('PeerJS-Server antwortet nicht.'))}},15000);p.once('open',pid=>{if(settled)return;settled=true;clearTimeout(timeout);S.peer=p;attachPeerErrors(p);resolve(pid)});p.once('error',e=>{if(!settled){settled=true;clearTimeout(timeout);p.destroy();reject(e)}})}catch(e){reject(e)}});
-  const checkStart=()=>{const gpsReady=S.players.filter(p=>p.role==='runner').every(p=>{const g=S.gpsStatus.get(p.id);return g?.on&&Date.now()-g.at<GPS_STALE_MS});const h=S.players.filter(p=>p.role==='hunter').length,r=S.players.filter(p=>p.role==='runner').length;const ok=S.host&&S.phase==='lobby'&&S.players.filter(p=>p.role!=='none').every(p=>!S.offlineSince.has(p.id))&&h>=1&&r>=1&&!!S.settings.center&&!!S.challengePoint&&(S.settings.mode!=='area'||!!S.areaGeometry)&&gpsReady;
-    $('readyText').textContent=!S.host?'Warte darauf, dass der Host das Spiel startet.':!S.settings.center?'Bitte einen Startpunkt auf der Karte bestimmen.':S.settings.mode==='area'&&!S.areaGeometry?'Stadt-/Stadtteilgrenze wird geladen.':!S.challengePoint?'Bitte vor dem Start einen sicheren Bonuspunkt setzen.':!h||!r?'Es braucht mindestens einen Hunter und einen Runner.':!gpsReady?'Alle Runner müssen GPS aktivieren und ein aktuelles Signal haben. Für Hunter ist GPS optional.':'Alle Voraussetzungen erfüllt — das Spiel kann beginnen.';$('startGame').disabled=!ok};
-  const buildRoom=()=>{S.approved=true;S.players=[{id:S.myId,name:S.myName,role:S.preferredRole,preference:S.preferredRole,host:true}];S.roomName=clean($('createRoomName').value,30)||'Nachtjagd';S.settings={radiusKm:10,durationMin:60,headstartMin:5,center:null,mode:'radius',area:null};clearAreaBoundary();S.phase='lobby';S.challengePoint=null;
+  const initPeer=(id=null)=>new Promise((resolve,reject)=>{try{if(!window.Peer)throw Error('Der Verbindungsdienst ist nicht erreichbar. Prüfe deine Internetverbindung und lade die Seite erneut.');const p=new Peer(id,{debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});let settled=false;const timeout=setTimeout(()=>{if(!settled){settled=true;p.destroy();reject(Error('PeerJS-Server antwortet nicht.'))}},15000);p.once('open',pid=>{if(settled)return;settled=true;clearTimeout(timeout);S.peer=p;attachPeerErrors(p);resolve(pid)});p.once('error',e=>{if(!settled){settled=true;clearTimeout(timeout);p.destroy();reject(e)}})}catch(e){reject(e)}});
+  function checkStart(){
+    if(!S.host||S.phase!=='lobby')return;
+    const active=S.players.filter(p=>p.role!=='none');
+    const runners=active.filter(p=>p.role==='runner');
+    const offline=active.filter(p=>S.offlineSince.has(p.id));
+    const missing=runners.filter(p=>{
+      const gps=S.gpsStatus.get(p.id);
+      return !gps?.on||Date.now()-gps.at>=GPS_STALE_MS;
+    });
+    const hasTeams=runners.length>0&&active.some(p=>p.role==='hunter');
+    const areaMode=isAreaMode();
+    const hasField=!!S.settings.center&&(!areaMode||!!S.areaGeometry);
+    const hasBonus=!!S.challengePoint;
+    const checklist=[
+      ['readyTeams',hasTeams&&!offline.length,'Beide Teams verbunden'],
+      ['readyField',hasField,areaMode?'Stadtgebiet gewählt':'Startpunkt gesetzt'],
+      ['readyBonus',hasBonus,'Bonusziel gesetzt'],
+      ['readyGps',runners.length>0&&!missing.length,'Runner-GPS bereit']
+    ];
+    const complete=checklist.filter(([,ok])=>ok).length;
+    for(const [id,ok,label] of checklist){
+      const item=$(id);
+      item.dataset.ready=String(ok);
+      if(item.textContent!==label)item.textContent=label;
+      item.setAttribute('aria-label',label+(ok?' · erfüllt':' · offen'));
+    }
+    $('readyCount').textContent=complete+' / '+checklist.length;
+    let hint='Alle sind bereit. Du kannst die Jagd starten.',target='',action='';
+    if(!hasTeams&&S.players.length<2){
+      hint='Ihr braucht mindestens einen Hunter und einen Runner.';target='inviteBtn';action='Mitspieler einladen';
+    }else if(!hasTeams){
+      hint='Teile mindestens eine Person jedem Team zu.';target='teamPanel';action='Teams einteilen';
+    }else if(offline.length){
+      hint='Verbindung unterbrochen bei '+offline.map(p=>p.name).join(', ')+'.';target='teamPanel';action='Teamboard ansehen';
+    }else if(!hasField){
+      hint=areaMode?'Wähle die Grenze für euer Spielgebiet.':'Wähle euren gemeinsamen Startpunkt auf der Karte.';
+      target=areaMode?'areaSearch':'pickCenter';action=areaMode?'Stadtgebiet suchen':'Startpunkt wählen';
+    }else if(!hasBonus){
+      hint='Setze das Bonusziel an einen öffentlich erreichbaren Ort im Spielgebiet.';target='pickChallenge';action='Bonusziel wählen';
+    }else if(missing.length){
+      hint='Ein frisches GPS-Signal fehlt von '+missing.map(p=>p.name).join(', ')+'.';
+      target=missing.some(p=>p.id===S.myId)?'gpsBtnLobby':'teamPanel';action=target==='teamPanel'?'Teamboard ansehen':'Eigenes GPS prüfen';
+    }
+    if($('readyText').textContent!==hint)$('readyText').textContent=hint;
+    const next=$('setupNext');
+    next.dataset.target=target;next.hidden=!target;next.textContent=action;
+    $('startGame').disabled=complete!==checklist.length;
+  }
+  function renderGuestLobby(){
+    const role=myRole();
+    const message=role==='runner'?(S.gpsVerified?'Dein GPS ist bereit. Warte auf den Start durch den Host.':'Aktiviere dein GPS für das erste Signal vor dem Start.')
+      :role==='hunter'?'Du kannst ohne GPS spielen. Der Host startet die Runde.':'Der Host teilt dich noch einem Team zu.';
+    $('guestTitle').textContent=role==='runner'?'Du spielst als Runner':role==='hunter'?'Du spielst als Hunter':'Team noch offen';
+    if($('guestHint').textContent!==message)$('guestHint').textContent=message;
+    $('guestGps').hidden=role!=='runner'||S.gpsWanted;
+  }
+  const buildRoom=()=>{forgetResume();S.approved=true;connection('VERBUNDEN',true);S.players=[{id:S.myId,name:S.myName,role:S.preferredRole,preference:S.preferredRole,host:true}];S.roomName=clean($('createRoomName').value,30)||'Nachtjagd';S.settings={radiusKm:10,durationMin:60,headstartMin:5,center:null,mode:'radius',area:null};clearAreaBoundary();S.phase='lobby';S.challengePoint=null;
     S.anonTokens.clear();S.hunterTokens.clear();S.lastRunnerById.clear();S.lastHunterById.clear();S.camo.clear();S.runnerMarkers.clear();S.hunterMarkers.clear();S.gpsStatus.clear();S.reactionRate.clear();S.mockRate.clear();clearMockSignals();S.startAt=0;S.chaseAt=0;S.endAt=0;S.challengeOpen=false;S.challengeWinner=null;S.pending.clear();S.clients.clear();S.clockOffset=0;
     showRoom();sync();notify('Raum erstellt',`Code ${S.roomCode} · Gib ihn deinen Freunden weiter.`,true)};
-  const gatherProfile=()=>{const name=clean($('myName').value,20);if(!name){notify('Name fehlt','Bitte zuerst einen Spielernamen eingeben.');return false}S.myName=name;return true};
-  async function createRoom(){if(S.joining||!gatherProfile())return;S.joining=true;$('createBtn').disabled=true;try{const code=randCode();forgetResume();S.host=true;S.roomCode=code;S.myId=await initPeer(ROOM_PREFIX+code);S.roomCode=code;S.peer.on('connection',attachIncoming);buildRoom()}catch(e){notify('Raum nicht erstellt',e.message||String(e));reset()}finally{S.joining=false;$('createBtn').disabled=false}}
-  async function joinRoom(){if(S.joining||lab.active)return;const entered=normalizeJoinCode($('joinCode').value);if(entered===LOCAL_TEST_CODE){openLab();return}if(!gatherProfile())return;const code=entered;if(!/^[A-HJ-NP-Z2-9]{4}$/.test(code)){notify('Ungültiger Raumcode','Gib vier Zeichen ein, zum Beispiel 7K9P.');return}forgetResume();S.token=randomToken();S.roomCode=code;S.host=false;S.approved=false;S.joining=true;$('joinBtn').disabled=true;try{S.myId=await initPeer();connectHost();showRoom()}catch(e){notify('Beitritt fehlgeschlagen',e.message||String(e));reset()}finally{S.joining=false;$('joinBtn').disabled=false}}
+  function choosePreference(role){
+    S.preferredRole=role==='runner'?'runner':'hunter';
+    for(const [id,value] of [['prefHunter','hunter'],['prefRunner','runner']]){
+      const selected=value===S.preferredRole;
+      $(id).classList.toggle('selected',selected);
+      $(id).setAttribute('aria-pressed',String(selected));
+    }
+    $('prefHint').textContent=S.preferredRole==='runner'
+      ?'Als Runner versuchst du, bis zum Schluss im Spiel zu bleiben. Dafür brauchst du GPS. Der Host teilt die Teams ein.'
+      :'Als Hunter suchst du die Runner. Dein GPS ist freiwillig. Der Host teilt die Teams ein.';
+  }
+  function chooseMode(create){
+    $('joinFields').hidden=create;
+    $('createFields').hidden=!create;
+    $('modeCreate').setAttribute('aria-pressed',String(create));
+    $('modeJoin').setAttribute('aria-pressed',String(!create));
+    clearFieldError('joinCode','joinError');
+  }
+  function clearFieldError(field,message){
+    $(field).removeAttribute('aria-invalid');
+    $(message).hidden=true;$(message).textContent='';
+  }
+  function fieldError(field,message,text){
+    $(message).hidden=false;$(message).textContent=text;
+    $(field).setAttribute('aria-invalid','true');$(field).focus();
+  }
+  function gatherProfile(){
+    S.myName=clean($('myName').value,20);
+    if(S.myName)return true;
+    fieldError('myName','nameError','Gib deinen Spielernamen ein.');
+    return false;
+  }
+  function homeBusy(busy){
+    S.joining=busy;
+    for(const id of ['createBtn','joinBtn','modeJoin','modeCreate','resumeBtn','practiceBtn'])$(id).disabled=busy;
+    $('createBtn').textContent=busy?'Lobby wird erstellt …':'Lobby erstellen';
+    $('joinBtn').textContent=busy?'Verbinden …':'Beitritt anfragen';
+  }
+  function failJoin(message){
+    reset();chooseMode(false);
+    fieldError('joinCode','joinError',message);
+  }
+  async function createRoom(){
+    if(S.joining||!gatherProfile())return;
+    clearFieldError('joinCode','joinError');homeBusy(true);
+    try{
+      const code=randCode();S.host=true;S.roomCode=code;
+      S.myId=await initPeer(ROOM_PREFIX+code);
+      S.peer.on('connection',attachIncoming);buildRoom();
+    }catch(error){
+      reset();$('joinError').hidden=false;
+      $('joinError').textContent='Die Lobby konnte nicht erstellt werden. '+(error.message||'Versuche es erneut.');
+    }finally{homeBusy(false)}
+  }
+  async function joinRoom(){
+    if(S.joining||lab.active)return;
+    const code=normalizeJoinCode($('joinCode').value);
+    if(code===LOCAL_TEST_CODE){openLab();return}
+    if(!gatherProfile())return;
+    if(!/^[A-HJ-NP-Z2-9]{4}$/.test(code)){
+      fieldError('joinCode','joinError','Gib den vierstelligen Code aus der Lobby ein.');return;
+    }
+    clearFieldError('joinCode','joinError');homeBusy(true);
+    S.token=randomToken();S.roomCode=code;S.host=false;S.approved=false;
+    try{S.myId=await initPeer();connectHost();showRoom()}
+    catch(error){failJoin('Verbindung fehlgeschlagen. '+(error.message||'Bitte erneut versuchen.'))}
+    finally{homeBusy(false)}
+  }
   function connectHost(resuming=false){
     if(!S.peer||S.host||S.leaving||S.conn?.open)return;
     const old=S.conn;S.conn=null;try{old?.close()}catch{}
     const c=S.peer.connect(ROOM_PREFIX+S.roomCode,{reliable:true,serialization:'json'});S.conn=c;
-    const timeout=setTimeout(()=>{if(S.conn!==c||c.open)return;S.conn=null;try{c.close()}catch{}if(S.approved)scheduleReconnect();else notify('Raum nicht gefunden','Prüfe den Code und ob der Host verbunden ist.')},12000);
+    const timeout=setTimeout(()=>fail(),12000);
     c.on('open',()=>{if(S.conn!==c){c.close();return}clearTimeout(timeout);S.reconnectAt=0;S.lastLinkPong=Date.now();S.lastLinkPing=0;connection('VERBUNDEN',true);
       safeSend(c,resuming?{t:'resume',token:S.token}:{t:'join',name:S.myName,preference:S.preferredRole,token:S.token});
       notify(resuming?'Verbindung wieder da':'Beitrittsanfrage gesendet',resuming?'Spielstand wird wiederhergestellt.':'Warte auf den Host.');
     });
     c.on('data',data=>{if(S.conn===c){S.lastLinkPong=Date.now();receiveHostMessage(data)}});
-    const fail=()=>{clearTimeout(timeout);if(S.conn!==c)return;S.conn=null;try{c.close()}catch{}connection('HOST OFFLINE');if(!S.leaving&&S.phase!=='ended'){scheduleReconnect();notify('Verbindung getrennt','Automatischer Wiederbeitritt bis zu fünf Minuten; bestätigte Pings bleiben erhalten.')}};
+    const fail=()=>{
+      clearTimeout(timeout);
+      if(S.conn!==c)return;
+      S.conn=null;try{c.close()}catch{}
+      if(S.leaving||S.phase==='ended')return;
+      if(!S.approved){failJoin('Der Host ist nicht erreichbar. Prüfe den Raumcode und versuche es erneut.');return}
+      connection('HOST OFFLINE');scheduleReconnect();
+      notify('Verbindung getrennt','Die App versucht, dich wieder mit deiner Runde zu verbinden.');
+    };
     c.on('close',fail);c.on('error',fail);
   }
   function restoreClient(id,c){
@@ -1862,19 +2161,28 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   function approve(id,ok){const item=S.pending.get(id);if(!item)return;S.pending.delete(id);if(ok&&item.conn.open){S.clients.set(id,item.conn);S.lastClientSeen.set(id,Date.now());S.rejoinKeys.set(id,item.token);S.players.push({id,name:item.name,role:'none',preference:item.preference,host:false});safeSend(item.conn,{t:'approved'});sync();notify('Spieler aufgenommen',item.name);cue('join',{voice:true})}else{safeSend(item.conn,{t:'denied',reason:'Der Host hat die Anfrage abgelehnt.'});setTimeout(()=>item.conn.close(),180)}renderPending();renderTeams();checkStart()}
   function receiveHostMessage(data){if(!data||typeof data!=='object'||!['snapshot','waiting','denied','approved','ping','runner-hide','hunter-scan','radar-stop','camo','event','pulse-runner','pulse-hunter','stop','reaction','mock-signal','mock-accepted','mock-denied','capture-prompt','capture-result','announcement','capture-event','reveal-coordinate','reveal-hide','proximity-alert','resumed','ping-ack','voice-part','link-pong'].includes(data.t))return;
     if(data.t==='link-pong')return;
-    if(data.t==='waiting'){$('waitApproval').classList.remove('hidden');return}
-    if(data.t==='denied'){notify('Anfrage abgelehnt',data.reason||'Kein Zutritt');reset();return}
+    if(data.t==='waiting'){
+      $('joinStateTitle').textContent='Warte auf den Host';
+      $('joinStateHint').textContent='Deine Anfrage ist angekommen. Der Host kann dich jetzt aufnehmen.';
+      $('waitApproval').classList.remove('hidden');return;
+    }
+    if(data.t==='denied'){failJoin(clean(data.reason,160)||'Der Host hat die Anfrage abgelehnt.');return}
     if(data.t==='resumed'){S.approved=true;S.reconnectAt=0;S.lastGPSHeartbeat=0;return}
     if(data.t==='approved'){S.approved=true;saveResume();$('waitApproval').classList.add('hidden');notify('Zugang freigegeben','Du bist jetzt im Raum.',true);voiceCue('join');return}
     if(data.t==='snapshot'){
       S.approved=true;S.myId=data.myId||S.myId;S.clockOffset=Number(data.clock)-Date.now();S.roomCode=data.code;S.roomName=data.roomName;S.players=Array.isArray(data.players)?data.players:[];
-      const oldPhase=S.phase,oldRound=S.chaseAt;S.phase=data.phase;S.settings={...data.settings,mode:data.settings?.mode==='area'?'area':'radius',area:data.settings?.area||null};ensureAreaBoundary();S.startAt=data.startAt;S.chaseAt=data.chaseAt;S.endAt=data.endAt;
+      const oldPhase=S.phase,oldCenter=S.settings.center,oldRadius=S.settings.radiusKm,oldArea=areaId(S.settings.area);S.phase=data.phase;S.settings={...data.settings,mode:data.settings?.mode==='area'?'area':'radius',area:data.settings?.area||null};ensureAreaBoundary();S.startAt=data.startAt;S.chaseAt=data.chaseAt;S.endAt=data.endAt;S.finishedAt=data.finishedAt||0;S.finishReason=data.finishReason||'';
       const oldDuelId=duelView?.round?.id;duelView=data.duel||null;if(duelView?.round?.id!==oldDuelId||duelView?.round?.vote!=null)duelPending=null;
       if(S.pingAckRound!==S.chaseAt){S.pingAckRound=S.chaseAt;S.pingAck=-1}if(S.pendingPing&&S.pendingPing.round!==S.chaseAt){S.pendingPing=null;storePending()}if(me()?.disqualified||S.phase==='ended'){stopGPS();if(S.phase==='ended')forgetResume()}else{saveResume();if(!S.host&&S.conn?.open&&S.lastGPSHeartbeat===0){hostSend({t:'gps-status',on:S.gpsWanted&&S.gpsVerified});S.lastGPSHeartbeat=Date.now()}}S.challengeOpen=!!data.challengeOpen;S.challengeUntil=data.challengeUntil||0;S.challengeWinner=data.challengeWinner||null;S.challengePoint=toLatLng(data.challengePoint);
       $('waitApproval').classList.add('hidden');if(oldPhase!==S.phase&&S.phase==='headstart')notify('Vorsprung läuft','Hunter warten, Runner bewegen sich zum Start.',true);
       if(oldPhase!==S.phase&&S.phase==='playing')notify('Jagd gestartet','Achte auf die GPS-Pings.',true);
       if(oldPhase!==S.phase&&S.phase==='ended'){clearVoice();notify('Spiel beendet','Die Standortübertragung wurde gestoppt.',true);stopGPS();clearRemoteMarkers()}
-      if(S.phase==='lobby')showRoom();else showGame();renderAll();proximityRender();return;
+      if(S.phase==='lobby'){
+        showRoom();
+        const fieldChanged=oldCenter?.lat!==S.settings.center?.lat||oldCenter?.lng!==S.settings.center?.lng||oldRadius!==S.settings.radiusKm||oldArea!==areaId(S.settings.area);
+        if(fieldChanged)zoomToArea();
+      }else showGame();
+      proximityRender();return;
     }
     if(!S.approved)return;
     switch(data.t){
@@ -2185,7 +2493,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     if(data.t==='gps-status'){
       if(data.on!==true)proximity.samples.delete(id);
       const prev=S.gpsStatus.get(id),on=data.on===true;
-      if(prev&&on&&Date.now()-prev.at<4000)return;
+      if(prev?.on&&on&&Date.now()-prev.at<4000)return;
       S.gpsStatus.set(id,{on,at:Date.now(),offSince:on?0:(prev?.offSince||Date.now())});
       if(!on&&S.revealUntil>Date.now())sendAll({t:'reveal-hide',id});
       if(!on&&['headstart','playing'].includes(S.phase)&&role==='runner'&&!player.disqualified){
@@ -2233,13 +2541,17 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     }
   }
   function broadcastScan(){if(S.phase!=='playing')return;const samples=[...S.scanSamples.values()];sendAll({t:'hunter-scan',samples,until:S.scanVisibleUntil},'runner')}
-  function start(){if(!S.host||S.phase!=='lobby')return;proximityClear(true);endReveal();checkStart();if($('startGame').disabled)return;const t=Date.now();S.startAt=t;S.chaseAt=t+S.settings.headstartMin*60000;S.endAt=S.chaseAt+S.settings.durationMin*60000;S.phase=S.settings.headstartMin>0?'headstart':'playing';duelHost=newDuelState();duelHost.types=[...document.querySelectorAll('[data-event-choice]:checked')].map(x=>x.dataset.eventChoice).filter(x=>EVENT_KEYS.includes(x));duelHost.enabled=$('duelEnabled').checked&&duelHost.types.length>0;duelHost.interval=[3,5,8,10].includes(Number($('eventInterval').value))?Number($('eventInterval').value)*60000:DUEL_INTERVAL;duelHost.next=S.chaseAt+DUEL_FIRST;duelPending=null;duelView=null;closeArcPopup();arcPopupSeen.delete('duel');duelRendered.delete('duel');eventStageRendered.delete('duel');arcadeDrafts.delete('duel');arcadeResultAt.delete('duel');rouletteGestures.delete('duel');rouletteResults.delete('duel');arcadeActionStates.delete('duel');S.challengeWinner=null;S.challengeOpen=false;S.challengeUntil=0;S.challengeTriggered=false;S.lastPingSlot=0;S.lastScanSlot=0;S.pingWarnings.clear();S.publicPings.clear();S.pendingPing=null;S.pingAck=-1;S.pingAckRound=S.chaseAt;storePending();S.camo.clear();S.scanSamples.clear();S.mockRate.clear();S.reactionRate.clear();S.localMockNext=0;S.mockPending=false;S.lastMockAttempt=0;S.anonTokens.clear();S.hunterTokens.clear();S.lastRunnerById.clear();S.lastHunterById.clear();S.claimedEvent=false;S.captureRequests.clear();S.captureRate.clear();S.activityEvents=[];S.captureSelectKey='';$('catchFeed').innerHTML='<p>Noch keine Meldungen.</p>';
+  function start(){if(!S.host||S.phase!=='lobby')return;proximityClear(true);endReveal();checkStart();if($('startGame').disabled)return;const t=Date.now();S.finishedAt=0;S.finishReason='';S.startAt=t;S.chaseAt=t+S.settings.headstartMin*60000;S.endAt=S.chaseAt+S.settings.durationMin*60000;S.phase=S.settings.headstartMin>0?'headstart':'playing';duelHost=newDuelState();duelHost.types=[...document.querySelectorAll('[data-event-choice]:checked')].map(x=>x.dataset.eventChoice).filter(x=>EVENT_KEYS.includes(x));duelHost.enabled=$('duelEnabled').checked&&duelHost.types.length>0;duelHost.interval=[3,5,8,10].includes(Number($('eventInterval').value))?Number($('eventInterval').value)*60000:DUEL_INTERVAL;duelHost.next=S.chaseAt+DUEL_FIRST;duelPending=null;duelView=null;closeArcPopup();arcPopupSeen.delete('duel');duelRendered.delete('duel');eventStageRendered.delete('duel');arcadeDrafts.delete('duel');arcadeResultAt.delete('duel');rouletteGestures.delete('duel');rouletteResults.delete('duel');arcadeActionStates.delete('duel');S.challengeWinner=null;S.challengeOpen=false;S.challengeUntil=0;S.challengeTriggered=false;S.lastPingSlot=0;S.lastScanSlot=0;S.pingWarnings.clear();S.publicPings.clear();S.pendingPing=null;S.pingAck=-1;S.pingAckRound=S.chaseAt;storePending();S.camo.clear();S.scanSamples.clear();S.mockRate.clear();S.reactionRate.clear();S.localMockNext=0;S.mockPending=false;S.lastMockAttempt=0;S.anonTokens.clear();S.hunterTokens.clear();S.lastRunnerById.clear();S.lastHunterById.clear();S.claimedEvent=false;S.captureRequests.clear();S.captureRate.clear();S.activityEvents=[];S.captureSelectKey='';$('catchFeed').innerHTML='<p>Noch keine Meldungen.</p>';
     for(const p of S.players){p.vehicleSince=0;p.vehicleUsedMs=0;p.eliminationReason='';p.caughtBy=null;p.disqualified=false;p.missionPauseUntil=0;const used=p.role==='runner'?S.anonTokens:S.hunterTokens;const prefix=p.role==='runner'?'R-':'H-';let token;do{token=prefix+Math.floor(100+Math.random()*899)}while([...used.values()].includes(token));used.set(p.id,token)}
     sync();showGame();notify('Spiel gestartet',S.phase==='headstart'?'Runner haben jetzt Vorsprung!':'Die Jagd läuft!',true);tick()}
-  function hostTick(){if(!S.host)return;const t=Date.now();for(const [id,conn] of S.clients){const seen=S.lastClientSeen.get(id)??t;if(t-seen>45000){S.clients.delete(id);S.offlineSince.set(id,seen);try{conn.close()}catch{}S.voiceIncoming.delete('host:'+id);sync()}}for(const [id,since] of S.offlineSince){if(t-since<RECONNECT_MS)continue;if(S.phase==='lobby'){S.offlineSince.delete(id);S.lastClientSeen.delete(id);S.pingWarnings.delete(id);S.rejoinKeys.delete(id);S.gpsStatus.delete(id);S.players=S.players.filter(p=>p.id!==id);sync()}else if(['headstart','playing'].includes(S.phase)){eliminatePlayer(id,'Verbindung länger als fünf Minuten getrennt.');S.offlineSince.delete(id);sync()}}if(['headstart','playing'].includes(S.phase)){let changed=false;for(const p of S.players.filter(p=>p.role==='runner'&&!p.disqualified)){const gps=S.gpsStatus.get(p.id);if(!S.offlineSince.has(p.id)&&(!gps||!gps.on||(t-gps.at>=RECONNECT_MS))){eliminatePlayer(p.id,'GPS-Verbindung länger unterbrochen.');changed=true;continue}if(p.role==='runner'&&p.vehicleSince&&(p.vehicleUsedMs||0)+t-p.vehicleSince>=VEHICLE_LIMIT_MS){p.vehicleUsedMs=VEHICLE_LIMIT_MS;p.vehicleSince=0;eliminatePlayer(p.id,'10 Minuten Fahrzeugzeit erreicht.');changed=true}}}
+  function hostTick(){if(!S.host)return;const t=Date.now();if(S.phase==='lobby')checkStart();for(const [id,conn] of S.clients){const seen=S.lastClientSeen.get(id)??t;if(t-seen>45000){S.clients.delete(id);S.offlineSince.set(id,seen);try{conn.close()}catch{}S.voiceIncoming.delete('host:'+id);sync()}}for(const [id,since] of S.offlineSince){if(t-since<RECONNECT_MS)continue;if(S.phase==='lobby'){S.offlineSince.delete(id);S.lastClientSeen.delete(id);S.pingWarnings.delete(id);S.rejoinKeys.delete(id);S.gpsStatus.delete(id);S.players=S.players.filter(p=>p.id!==id);sync()}else if(['headstart','playing'].includes(S.phase)){eliminatePlayer(id,'Verbindung länger als fünf Minuten getrennt.');S.offlineSince.delete(id);sync()}}if(['headstart','playing'].includes(S.phase)){let changed=false;for(const p of S.players.filter(p=>p.role==='runner'&&!p.disqualified)){const gps=S.gpsStatus.get(p.id);if(!S.offlineSince.has(p.id)&&(!gps||!gps.on||(t-gps.at>=RECONNECT_MS))){eliminatePlayer(p.id,'GPS-Verbindung länger unterbrochen.');changed=true;continue}if(p.role==='runner'&&p.vehicleSince&&(p.vehicleUsedMs||0)+t-p.vehicleSince>=VEHICLE_LIMIT_MS){p.vehicleUsedMs=VEHICLE_LIMIT_MS;p.vehicleSince=0;eliminatePlayer(p.id,'10 Minuten Fahrzeugzeit erreicht.');changed=true}}}
     for(const [key,req] of S.captureRequests){if(t>req.expiresAt){S.captureRequests.delete(key);sendTo(req.hunter,{t:'capture-result',message:'Die Fanganfrage ist ohne Bestätigung abgelaufen.'})}}
+    if(['headstart','playing'].includes(S.phase)&&!S.players.some(p=>p.role==='runner'&&!p.disqualified)){
+      if(t>=S.revealUntil)finish('runners-out');
+      return;
+    }
     if(S.phase==='headstart'&&t>=S.chaseAt){S.phase='playing';sync();sendAll({t:'event',heading:'Die Jagd beginnt!',message:'Hunter dürfen los. Die Runner-Pings beginnen jetzt.'});notify('Vorsprung vorbei','Hunter starten jetzt.',true)}
-    if(S.phase!=='playing')return;if(t>=S.endAt){finish();return}duelHostTick(t);
+    if(S.phase!=='playing')return;if(t>=S.endAt){finish('time');return}duelHostTick(t);
     const pingSlot=Math.floor((t-S.chaseAt)/PING_MS);if(pingSlot>S.lastPingSlot){const previous=S.lastPingSlot;if(previous>0){for(const p of S.players.filter(x=>x.role==='runner'&&!x.disqualified)){if(S.lastRunnerById.get(p.id)!==previous&&!S.offlineSince.has(p.id))eliminatePlayer(p.id,'Pflicht-Ping bis zur nächsten Runde nicht nachgereicht.')}}S.lastPingSlot=pingSlot;for(const p of S.players.filter(x=>x.role==='runner')){
        if(p.disqualified)continue;const cam=S.camo.get(p.id)||0;if(cam>0){S.camo.set(p.id,cam-1);S.lastRunnerById.set(p.id,pingSlot);S.pingWarnings.delete(p.id);sendTo(p.id,{t:'ping-ack',slot:pingSlot,round:S.chaseAt});sendTo(p.id,{t:'camo',credits:cam-1});continue}
        sendTo(p.id,{t:'pulse-runner',slot:pingSlot})}
@@ -2260,7 +2572,17 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     }
     if(S.challengeOpen&&t>=S.challengeUntil){S.challengeOpen=false;sendAll({t:'event',heading:'Bonusziel geschlossen',message:'Niemand hat das Ziel rechtzeitig erreicht.'});sync()}
   }
-  function finish(){if(!S.host||S.phase==='ended')return;duelFinish(duelHost);duelHost.next=0;proximityClear(true);endReveal();S.phase='ended';forgetResume();clearVoice();S.publicPings.clear();$('pingFloat').classList.add('hidden');S.captureRequests.clear();S.challengeOpen=false;S.scanVisibleUntil=0;S.scanSamples.clear();clearMockSignals();sync();sendAll({t:'stop'});clearRemoteMarkers();stopGPS();notify('Zeit abgelaufen','Die Runde ist beendet.',true)}
+  function finish(reason='host'){
+    if(!S.host||!['headstart','playing'].includes(S.phase))return;
+    S.finishedAt=reason==='time'?S.endAt:Date.now();
+    S.finishReason=reason;
+    duelFinish(duelHost);duelHost.next=0;
+    proximityClear(true);endReveal();S.phase='ended';
+    forgetResume();clearVoice();S.publicPings.clear();
+    S.captureRequests.clear();S.challengeOpen=false;S.scanVisibleUntil=0;S.scanSamples.clear();
+    clearMockSignals();sync();sendAll({t:'stop'});clearRemoteMarkers();stopGPS();
+    notify('Runde beendet','Die Rundenbilanz ist bereit.',true);
+  }
   function clearRemoteMarkers(){S.runnerMarkers.forEach(v=>S.map?.removeLayer(v.marker));S.runnerMarkers.clear();clearHunterScan();clearMockSignals()}
   function clearHunterScan(){S.hunterMarkers.forEach(v=>S.map?.removeLayer(v.marker));S.hunterMarkers.clear();S.scanVisibleUntil=0}
   const markerIcon=cls=>L.divIcon({html:`<div class="dotmarker ${cls} pulse-circle"></div>`,className:'',iconSize:[22,22],iconAnchor:[11,11]});
@@ -2444,7 +2766,12 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
       if(S.pickMode==='challenge'){if(!S.settings.center){notify('Erst den Startpunkt festlegen');return}if(!insidePlayArea(pos)){notify('Außerhalb des Spielgebiets','Setze den Bonuspunkt innerhalb der gewählten Grenze.');return}S.challengePoint=pos;notify('Bonuspunkt gesetzt','Nur öffentliche und gefahrlos erreichbare Orte verwenden.')}
       S.pickMode='';updateMapDecor();sync();checkStart()})
   }
-  function dockMap(where){initMap();const wrap=$('mapWrap');if(wrap&&wrap.parentElement!==$(where))$(where).append(wrap);setTimeout(()=>S.map?.invalidateSize(),120)}
+  function dockMap(where){
+    const wrap=$('mapWrap');
+    if(wrap.parentElement!==$(where))$(where).append(wrap);
+    initMap();
+    requestAnimationFrame(()=>S.map?.invalidateSize({pan:false}));
+  }
   function updateMapDecor(){if(!S.map)return;const center=S.settings.center;if(S.areaLayer&&(!isAreaMode()||S.areaLayerKey!==S.areaKey||!S.areaGeometry)){S.map.removeLayer(S.areaLayer);S.areaLayer=null;S.areaLayerKey=''}
     if(isAreaMode()&&S.areaGeometry&&!S.areaLayer){S.areaLayer=L.geoJSON({type:'Feature',geometry:S.areaGeometry,properties:{}},{style:{color:'#007aff',weight:3,opacity:.95,fillColor:'#3a9dff',fillOpacity:.09,interactive:false}}).addTo(S.map);S.areaLayerKey=S.areaKey}
     if(S.radiusCircle){S.map.removeLayer(S.radiusCircle);S.radiusCircle=null}if(S.centerMarker){S.map.removeLayer(S.centerMarker);S.centerMarker=null}if(S.challengeMarker){S.map.removeLayer(S.challengeMarker);S.challengeMarker=null}
@@ -2456,14 +2783,53 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     if(S.phase==='lobby')$('mapInstructions').textContent=S.pickMode?'Tippe auf die Karte, um diesen Punkt festzulegen.':isAreaMode()?(S.settings.area?`Stadtgrenze: ${S.settings.area.name} · Bonuspunkt ${S.challengePoint?'gesetzt':'fehlt'}`:'Bitte zuerst Stadt oder Stadtteil auswählen.'):center?`Startpunkt gesetzt · Radius ${S.settings.radiusKm} km · Bonuspunkt ${S.challengePoint?'gesetzt':'fehlt'}`:'Startpunkt fehlt: GPS nutzen oder auf der Karte auswählen.';
   }
   function zoomToArea(){if(!S.map)return;if(isAreaMode()&&S.areaLayer){S.map.fitBounds(S.areaLayer.getBounds(),{padding:[22,22],maxZoom:15})}else if(isAreaMode()&&S.settings.area?.bbox){const b=S.settings.area.bbox;S.map.fitBounds([[b[0],b[2]],[b[1],b[3]]],{padding:[22,22],maxZoom:15})}else if(S.radiusCircle){S.map.fitBounds(S.radiusCircle.getBounds(),{padding:[15,15],maxZoom:13})}else if(S.myLocation)S.map.setView([S.myLocation.lat,S.myLocation.lng],14)}
-  function showRoom(){setScreen('roomScreen');$('roomTitle').textContent=S.approved?'Lobby':'Beitritt';$('roomSubtitle').textContent=S.roomName||'Verbinde mit Host …';$('roomCodeText').textContent=S.roomCode||'••••';$('waitApproval').classList.toggle('hidden',S.approved);
-    $('hostSetup').classList.toggle('hidden',!S.host);$('hostMapActions').classList.toggle('hidden',!S.host);$('setCenterGPS').classList.toggle('hidden',isAreaMode());$('pickCenter').classList.toggle('hidden',isAreaMode());$('hostBadge').textContent=S.host?'HOST':'TEAMS';$('hostBadge').classList.toggle('hidden',!S.host);$('startGame').classList.toggle('hidden',!S.host);$('teamHint').textContent=S.host?'Ziehen und ablegen oder Spieler antippen.':'Der Host teilt die Teams ein.';
-    dockMap('mapDock');renderAll();updateMapDecor();setTimeout(zoomToArea,200)}
-  function showGame(){setScreen('gameScreen');dockMap('gameMapDock');$('gameName').textContent=`${S.roomName} · ${S.roomCode}`;$('endGame').classList.toggle('hidden',!S.host||S.phase==='ended');updateMapDecor();renderGame();setTimeout(zoomToArea,260)}
-  function renderAll(){if(!S.approved)return;$('roomSubtitle').textContent=S.roomName;$('countPlayers').textContent=S.players.length;$('countHunters').textContent=S.players.filter(p=>p.role==='hunter').length;$('countRunners').textContent=S.players.filter(p=>p.role==='runner').length;
-    renderAreaControls();$('radiusRange').value=S.settings.radiusKm;$('radiusValue').textContent=S.settings.radiusKm+' km';$('durationRange').value=S.settings.durationMin;$('durationValue').textContent=S.settings.durationMin+' min';$('leadRange').value=S.settings.headstartMin;$('leadValue').textContent=S.settings.headstartMin+' min';
-    const role=myRole();$('myTeamPill').textContent=role==='hunter'?'● HUNTER':role==='runner'?'● RUNNER':'TEAM OFFEN';renderTeams();renderPending();checkStart();updateMapDecor();renderGame()}
-  function renderTeams(){refreshWheelHostControl();const targets={hunter:$('hunterCards'),runner:$('runnerCards'),none:$('benchCards')};Object.values(targets).forEach(e=>e.replaceChildren());for(const p of S.players){const div=document.createElement('div');div.className='player-card';div.dataset.pid=p.id;
+  function showRoom(){
+    const entering=setScreen('roomScreen');
+    const admitting=S.approved&&$('lobbyMapPanel').classList.contains('hidden');
+    $('roomTitle').textContent=S.approved?'Lobby':'Beitritt';
+    $('roomSubtitle').textContent=S.roomName||'Verbinde mit Host …';
+    $('roomCodeText').textContent=S.roomCode||'••••';
+    $('waitApproval').classList.toggle('hidden',S.approved);
+    for(const id of ['inviteActions','lobbyStats','myTeamPill','teamPanel','lobbyMapPanel'])$(id).classList.toggle('hidden',!S.approved);
+    for(const id of ['hostSetup','startPanel','hostMapActions','hostBadge'])$(id).classList.toggle('hidden',!S.host);
+    $('guestLobby').classList.toggle('hidden',!S.approved||S.host);
+    if(!S.approved){
+      $('joinStateTitle').textContent='Verbindung wird aufgebaut …';$('joinStateHint').textContent='Der Raum wird gesucht.';
+      return;
+    }
+    $('teamHint').textContent=S.host?'Tippe auf einen Namen oder ziehe ihn in ein Team.':'Der Host teilt die Teams ein.';
+    if(entering||admitting)dockMap('mapDock');
+    renderAll();
+    if(entering||admitting)zoomToArea();
+  }
+  function showGame(){
+    const entering=setScreen('gameScreen');
+    if(entering){showGamePane('fieldPane');dockMap('gameMapDock')}
+    $('gameName').textContent=S.roomName+' · '+S.roomCode;
+    $('endGame').classList.toggle('hidden',!S.host||S.phase==='ended');
+    renderAll();
+    if(entering&&S.phase!=='ended')zoomToArea();
+  }
+  function renderAll(){
+    if(!S.approved)return;
+    updateMapDecor();
+    if(S.phase!=='lobby'){renderGame();return}
+    $('roomSubtitle').textContent=S.roomName;
+    $('countPlayers').textContent=S.players.length;
+    $('countHunters').textContent=S.players.filter(p=>p.role==='hunter').length;
+    $('countRunners').textContent=S.players.filter(p=>p.role==='runner').length;
+    renderAreaControls();
+    $('setCenterGPS').classList.toggle('hidden',isAreaMode());$('pickCenter').classList.toggle('hidden',isAreaMode());
+    $('radiusRange').value=S.settings.radiusKm;$('radiusValue').textContent=S.settings.radiusKm+' km';
+    $('durationRange').value=S.settings.durationMin;$('durationValue').textContent=S.settings.durationMin+' min';
+    $('leadRange').value=S.settings.headstartMin;$('leadValue').textContent=S.settings.headstartMin+' min';
+    const role=myRole();$('myTeamPill').textContent=role==='hunter'?'● HUNTER':role==='runner'?'● RUNNER':'TEAM OFFEN';
+    renderTeams();renderPending();
+    if(S.host)checkStart();else renderGuestLobby();
+  }
+  function renderTeams(){refreshWheelHostControl();const targets={hunter:$('hunterCards'),runner:$('runnerCards'),none:$('benchCards')};Object.values(targets).forEach(e=>e.replaceChildren());for(const p of S.players){const editable=S.host&&S.phase==='lobby';const div=document.createElement(editable?'button':'div');
+      if(editable){div.type='button';div.onclick=ev=>{if(ev.detail===0)openRoleMenu(p.id)}}
+      div.className='player-card';div.dataset.pid=p.id;
       const avatar=document.createElement('span');avatar.className='avatar';avatar.textContent=p.name.slice(0,1).toUpperCase();const detail=document.createElement('span');detail.style.minWidth='0';const bold=document.createElement('strong');bold.textContent=p.name+(p.host?' ★':'');const small=document.createElement('small');small.textContent=(p.id===S.myId?'Du · ':p.role==='none'?`Wunsch: ${p.preference==='runner'?'Runner':'Hunter'} · `:'')+(p.disqualified?'ausgeschieden':(S.host?S.offlineSince.has(p.id):p.offline)?'Verbindung getrennt':(S.host?!!S.gpsStatus.get(p.id)?.on&&Date.now()-S.gpsStatus.get(p.id).at<GPS_STALE_MS:p.gpsReady)?'GPS bereit':p.role==='hunter'?'GPS optional · aus':p.role==='runner'?'GPS fehlt':'GPS optional');detail.append(bold,small);div.append(avatar,detail);targets[p.role]?.append(div);
       if(S.host&&S.phase==='lobby')div.addEventListener('pointerdown',ev=>beginDrag(ev,div,p.id));}
   }
@@ -2648,7 +3014,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   $('wheelSetNone').onclick=()=>assignWinnerRole('none');
   window.addEventListener('resize',()=>{if(wheel.open)wheelDraw()});
   function renderPending(){const sec=$('pendingSection'),list=$('pendingList');list.replaceChildren();sec.classList.toggle('hidden',!S.host||!S.pending.size);if(!S.host)return;for(const p of S.pending.values()){
-    const row=document.createElement('div');row.className='pending-entry';const name=document.createElement('div');const b=document.createElement('b');b.textContent=p.name;const small=document.createElement('small');small.textContent='Wunsch: '+(p.preference==='runner'?'Runner':'Hunter');name.append(b,small);const btns=document.createElement('div');btns.className='controls';const accept=document.createElement('button');accept.className='btn tiny blue';accept.textContent='✓';accept.onclick=()=>approve(p.id,true);const deny=document.createElement('button');deny.className='btn tiny danger';deny.textContent='✕';deny.onclick=()=>approve(p.id,false);btns.append(accept,deny);row.append(name,btns);list.append(row)
+    const row=document.createElement('div');row.className='pending-entry';const name=document.createElement('div');const b=document.createElement('b');b.textContent=p.name;const small=document.createElement('small');small.textContent='Wunsch: '+(p.preference==='runner'?'Runner':'Hunter');name.append(b,small);const btns=document.createElement('div');btns.className='controls';const accept=document.createElement('button');accept.className='btn tiny blue';accept.textContent='Aufnehmen';accept.onclick=()=>approve(p.id,true);const deny=document.createElement('button');deny.className='btn tiny danger';deny.textContent='Ablehnen';deny.onclick=()=>approve(p.id,false);btns.append(accept,deny);row.append(name,btns);list.append(row)
   }}
   function showRunnerPing(data){if(!S.map||S.phase!=='playing')return;const tag=clean(data.tag,10);const loc=toLatLng(data);if(!tag||!loc)return;let v=S.runnerMarkers.get(tag);if(v)S.map.removeLayer(v.marker);const marker=L.marker([loc.lat,loc.lng],{icon:markerIcon('runner')}).addTo(S.map);marker.on('click',()=>{zoomToPing(loc,marker)});S.runnerMarkers.set(tag,{marker,at:Number(data.at)||Date.now()});refreshMarkerLabels();cue('ping',{visual:true,voice:true})}
   function removeRunnerPing(tag){const v=S.runnerMarkers.get(tag);if(v){S.map?.removeLayer(v.marker);S.runnerMarkers.delete(tag)}}
@@ -2695,7 +3061,9 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     }finally{S.pingBusy=false}
   }
   async function sendMyHunterPosition(slot){if(!S.gpsWanted)return;const pos=await getFresh();if(!pos||S.phase!=='playing')return;hostSend({t:'hunter-location',slot,pos})}
-  function onPosition(p){if(!S.gpsWanted)return;S.gpsVerified=true;saveResume();S.geoErrorShown=false;S.myLocation={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,at:p.timestamp};if(S.approved&&Date.now()-p.timestamp<40000&&Date.now()-S.lastGPSHeartbeat>12000){S.lastGPSHeartbeat=Date.now();hostSend({t:'gps-status',on:true})}S.gpsHeading=Number.isFinite(p.coords.heading)&&p.coords.speed>0.5?p.coords.heading:null;if(!S.map)initMap();if(S.ownMarker){S.ownMarker.setLatLng([S.myLocation.lat,S.myLocation.lng])}else if(S.map){S.ownMarker=L.marker([S.myLocation.lat,S.myLocation.lng],{icon:L.divIcon({html:'<div class="position-beacon"><span class="direction-arrow"></span><span class="position-center"></span></div>',className:'',iconSize:[32,32],iconAnchor:[16,16]}),zIndexOffset:1000}).addTo(S.map).bindTooltip('Meine letzte GPS-Messung',{direction:'top'});if(!S.settings.center)S.map.setView([S.myLocation.lat,S.myLocation.lng],14)}
+  function onPosition(p){if(!S.gpsWanted)return;const firstFix=!S.gpsVerified;S.gpsVerified=true;saveResume();S.geoErrorShown=false;S.myLocation={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,at:p.timestamp};if(S.approved&&Date.now()-p.timestamp<40000&&(firstFix||Date.now()-S.lastGPSHeartbeat>12000)){
+      if(hostSend({t:'gps-status',on:true}))S.lastGPSHeartbeat=Date.now();
+    }S.gpsHeading=Number.isFinite(p.coords.heading)&&p.coords.speed>0.5?p.coords.heading:null;if(!S.map)initMap();if(S.ownMarker){S.ownMarker.setLatLng([S.myLocation.lat,S.myLocation.lng])}else if(S.map){S.ownMarker=L.marker([S.myLocation.lat,S.myLocation.lng],{icon:L.divIcon({html:'<div class="position-beacon"><span class="direction-arrow"></span><span class="position-center"></span></div>',className:'',iconSize:[32,32],iconAnchor:[16,16]}),zIndexOffset:1000}).addTo(S.map).bindTooltip('Meine letzte GPS-Messung',{direction:'top'});if(!S.settings.center)S.map.setView([S.myLocation.lat,S.myLocation.lng],14)}
     updateHeading();if(S.host&&S.phase==='lobby'&&!isAreaMode()&&!S.settings.center){S.settings.center={lat:S.myLocation.lat,lng:S.myLocation.lng};sync();checkStart();updateMapDecor();zoomToArea()}
     if(S.settings.center&&S.phase!=='ended'&&(!isAreaMode()||S.areaGeometry)&&!insidePlayArea(S.myLocation)&&(!S.lastOutsideNotify||Date.now()-S.lastOutsideNotify>60000)){S.lastOutsideNotify=Date.now();notify('Spielgebiet verlassen','Du befindest dich außerhalb des gewählten Spielgebiets.',true)}
     if(myRole()==='runner'&&!me()?.disqualified&&S.challengeOpen&&!S.challengeWinner&&!S.claimedEvent&&S.challengePoint&&S.phase==='playing'&&p.coords.accuracy<=90&&dist(S.challengePoint,S.myLocation)<=Math.max(55,p.coords.accuracy)){
@@ -2712,15 +3080,37 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
       notify('GPS bereit','Akkusparmodus: einzelne Standortmessungen statt Dauerortung.');
     })}
   function stopGPS(){proximityClear();S.compassEnabled=false;S.compassHeading=null;S.gpsHeading=null;window.removeEventListener('deviceorientation',onOrientation);window.removeEventListener('deviceorientationabsolute',onOrientation);$('enableCompass').textContent='➤ Richtung';if(S.gpsWanted&&S.approved)hostSend({t:'gps-status',on:false});S.gpsWanted=false;S.gpsVerified=false;S.pendingPing=null;storePending();saveResume();S.gpsGeneration++;S.gpsRequest=null;S.lastGPSHeartbeat=0;S.myLocation=null;if(S.ownMarker){S.map?.removeLayer(S.ownMarker);S.ownMarker=null}renderGPS()}
-  function renderGPS(){$('gpsBtnLobby').textContent=S.gpsWanted?'⊘ GPS-Freigabe stoppen':'◎ Eigenen Standort aktivieren';$('gpsBtnGame').textContent=S.gpsWanted?'⊘ GPS stoppen':'◎ GPS aktivieren';$('geoState').textContent=S.gpsWanted?(S.gpsRequest||!S.gpsVerified?'SUCHE':'SPAR'):'AUS';$('geoState').style.color=S.gpsWanted?'#9af2bb':'#ff9d89'}
-  function renderGame(){if(!['headstart','playing','ended'].includes(S.phase))return;const r=myRole();renderVoice();$('playRole').textContent=me()?.disqualified?'● AUSGESCHIEDEN':r==='hunter'?'● HUNTER':r==='runner'?'● RUNNER':'● ZUSCHAUER';$('playRole').className='role-pill '+r;
-    $('phaseTitle').textContent=S.phase==='headstart'?'VORSPRUNG':S.phase==='playing'?'DIE JAGD LÄUFT':'SPIELENDE';const t=now();const remaining=S.phase==='ended'?0:S.phase==='headstart'?S.chaseAt-t:S.endAt-t;$('timeLeft').textContent=fmt(remaining);$('timeCaption').textContent=S.phase==='headstart'?'BIS JAGDBEGINN':S.phase==='ended'?'ZEIT ABGELAUFEN':'SPIELZEIT ÜBRIG';
+  function renderGPS(){$('gpsBtnLobby').textContent=S.gpsWanted?'⊘ GPS-Freigabe stoppen':'◎ Eigenen Standort aktivieren';$('gpsBtnGame').textContent=S.gpsWanted?'⊘ GPS stoppen':'◎ GPS aktivieren';$('geoState').textContent=S.gpsWanted?(S.gpsRequest||!S.gpsVerified?'SUCHE':'SPAR'):'AUS';$('geoState').dataset.on=String(S.gpsWanted);
+    if(S.approved&&!S.host&&S.phase==='lobby')renderGuestLobby()}
+  function renderGame(){
+    if(!['headstart','playing','ended'].includes(S.phase))return;
+    const ended=S.phase==='ended',enteringResult=ended&&$('roundSummary').hidden;
+    $('roundSummary').hidden=!ended;$('liveGame').hidden=ended;$('playStatus').hidden=ended;
+    const r=myRole();renderVoice();$('playRole').textContent=me()?.disqualified?'● AUSGESCHIEDEN':r==='hunter'?'● HUNTER':r==='runner'?'● RUNNER':'● ZUSCHAUER';$('playRole').className='role-pill '+r;
+    $('phaseTitle').textContent=S.phase==='headstart'?'VORSPRUNG':S.phase==='playing'?'DIE JAGD LÄUFT':'SPIELENDE';const t=now();const remaining=ended?(S.finishedAt||S.endAt)-S.startAt:S.phase==='headstart'?S.chaseAt-t:S.endAt-t;$('timeLeft').textContent=fmt(remaining);$('timeCaption').textContent=S.phase==='headstart'?'BIS JAGDBEGINN':ended?'GESAMT GESPIELT':'SPIELZEIT ÜBRIG';
     $('progressLine').style.width=S.phase==='ended'?'100%':S.phase==='headstart'?'0%':Math.max(0,Math.min(100,(t-S.chaseAt)/(S.endAt-S.chaseAt)*100))+'%';
+    if(ended){
+      $('pingFloat').classList.add('hidden');
+      if(enteringResult){
+        closeModal();closeArcPopup();closeAnnouncement();window.scrollTo({top:0,behavior:'instant'});
+        $('roundSummary').focus({preventScroll:true});
+      }
+      duelShow();return;
+    }
+    const player=me();
+    let status;
+    if(!S.host&&!S.conn?.open)status='Verbindung unterbrochen. Der Wiederbeitritt läuft.';
+    else if(player?.disqualified)status='Du bist ausgeschieden und kannst weiter zuschauen.';
+    else if(r==='none')status='Du schaust dieser Runde zu.';
+    else if(missionPauseActive(player))status='Deine persönliche Auszeit läuft.';
+    else if(S.phase==='headstart')status=r==='hunter'?'Warte am Startpunkt, bis der Vorsprung abgelaufen ist.':'Dein Vorsprung läuft. Du kannst im Spielgebiet losgehen.';
+    else status=r==='hunter'?'Ein Fang zählt, sobald der Runner ihn auf seinem Handy bestätigt.':'Dein Ziel ist es, bis zum Ende der Spielzeit im Spiel zu bleiben.';
+    if($('playStatus').textContent!==status)$('playStatus').textContent=status;
     if(S.phase==='headstart'){$('nextPing').textContent=fmt(S.chaseAt+PING_MS-t);$('nextScan').textContent=fmt(S.chaseAt+SCAN_MS-t)}else if(S.phase==='playing'){
       const elapsed=Math.max(0,t-S.chaseAt),pi=Math.floor(elapsed/PING_MS)+1,si=Math.floor(elapsed/SCAN_MS)+1;
       $('nextPing').textContent=fmt(S.chaseAt+pi*PING_MS-t);$('nextScan').textContent=fmt(S.chaseAt+si*SCAN_MS-t)
     }else{$('nextPing').textContent='–';$('nextScan').textContent='–'}
-    $('pingFloat').classList.toggle('hidden',S.phase==='ended');
+    $('pingFloat').classList.toggle('hidden',r==='none'||!!player?.disqualified);
     $('pingFloatTime').textContent=$('nextPing').textContent;
     duelShow();renderCatchAndVehicle();
     $('roleHelp').textContent=r==='hunter'?'Dein GPS ist optional. Runner-Punkte erscheinen alle 5 Minuten auch ohne dein GPS. Antippen zoomt zum letzten Ping.':r==='runner'?'GPS-Pings alle 5 Minuten im Akkusparmodus. Keine Live-Nähe-Warnung. Hunter-Radar bleibt freiwillig.':'Du erhältst keine fremden GPS-Signale.';
@@ -2735,19 +3125,25 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   }
   function offlinePingTick(){if(S.host||S.conn?.open||!S.approved||S.phase!=='playing'||myRole()!=='runner'||!S.gpsWanted||me()?.disqualified)return;const slot=Math.floor((now()-S.chaseAt)/PING_MS),key=S.chaseAt+':'+slot;if(slot<1||now()-(S.chaseAt+slot*PING_MS)>=PING_MS||S.offlineSampleKey===key)return;S.offlineSampleKey=key;void sendMyRunnerPosition(slot)}
   function linkTick(){const t=Date.now(),sleep=t-S.lastLinkTick>15000;S.lastLinkTick=t;if(S.peer?.disconnected&&!S.peer.destroyed&&t-S.lastPeerRetry>5000){S.lastPeerRetry=t;try{S.peer.reconnect()}catch{}}if(S.host||!S.approved||!S.conn?.open)return;if(sleep)S.lastLinkPong=t;if(t-S.lastLinkPong>25000){const old=S.conn;S.conn=null;try{old.close()}catch{}scheduleReconnect();return}if(t-S.lastLinkPing>8000){S.lastLinkPing=t;hostSend({t:'link-ping',resume:sleep})}}
-  function tick(){if(lab.active){labTick();return}countdownFx();if(S.host)hostTick();proximityRender();if(['headstart','playing','ended'].includes(S.phase))renderGame();if(S.revealUntil>now())updateRevealHud();else if(S.revealUntil)endReveal()}
-  function reset(){closeArcPopup();arcPopupSeen.clear();duelHost=newDuelState();duelView=null;duelPending=null;duelRendered.clear();$('duelEnabled').checked=true;document.querySelectorAll('[data-event-choice]').forEach(x=>x.checked=true);$('eventInterval').value='5';eventConfig();eventStageRendered.clear();arcadeDrafts.clear();arcadeResultAt.clear();rouletteGestures.clear();rouletteResults.clear();arcadeActionStates.clear();S.leaving=true;S.reconnectAt=0;forgetResume();clearVoice();S.rejoinKeys.clear();S.offlineSince.clear();S.lastClientSeen.clear();S.pingWarnings.clear();S.publicPings.clear();S.token='';S.pingAck=-1;S.pingAckRound=0;S.pendingPing=null;S.offlineSampleKey='';S.lastLinkPong=0;S.lastLinkPing=0;if(lab.active)closeLab();proximityClear(true);stopVoices();endReveal();closeWheel();stopGPS();clearRemoteMarkers();try{S.conn?.close()}catch{}for(const c of S.clients.values())try{c.close()}catch{}for(const x of S.pending.values())try{x.conn.close()}catch{}try{S.peer?.destroy()}catch{}
+  function tick(){if(lab.active){labTick();return}countdownFx();if(S.host)hostTick();proximityRender();if(['headstart','playing'].includes(S.phase))renderGame();if(S.revealUntil>now())updateRevealHud();else if(S.revealUntil)endReveal()}
+  function reset(){closeArcPopup();arcPopupSeen.clear();duelHost=newDuelState();duelView=null;duelPending=null;duelRendered.clear();$('duelEnabled').checked=true;document.querySelectorAll('[data-event-choice]').forEach(x=>x.checked=true);$('eventInterval').value='5';eventConfig();eventStageRendered.clear();arcadeDrafts.clear();arcadeResultAt.clear();rouletteGestures.clear();rouletteResults.clear();arcadeActionStates.clear();S.leaving=true;S.reconnectAt=0;if(S.approved)forgetResume();clearVoice();closeModal();S.rejoinKeys.clear();S.offlineSince.clear();S.lastClientSeen.clear();S.pingWarnings.clear();S.publicPings.clear();S.token='';S.pingAck=-1;S.pingAckRound=0;S.pendingPing=null;S.offlineSampleKey='';S.lastLinkPong=0;S.lastLinkPing=0;if(lab.active)closeLab();proximityClear(true);stopVoices();endReveal();closeWheel();stopGPS();clearRemoteMarkers();try{S.conn?.close()}catch{}for(const c of S.clients.values())try{c.close()}catch{}for(const x of S.pending.values())try{x.conn.close()}catch{}try{S.peer?.destroy()}catch{}
     S.peer=null;S.conn=null;S.leaving=false;S.clients.clear();S.pending.clear();S.host=false;S.approved=false;S.myId='';S.players=[];S.phase='lobby';S.clockOffset=0;S.roomName='';S.gpsStatus.clear();S.reactionRate.clear();S.mockRate.clear();S.lastGPSHeartbeat=0;S.mockPending=false;S.lastMockAttempt=0;S.localMockNext=0;S.captureRequests.clear();S.captureRate.clear();S.captureSelectKey='';S.activityEvents=[];closeAnnouncement();$('pingFloat').classList.add('hidden');S.roomCode='';S.challengePoint=null;S.challengeOpen=false;S.challengeWinner=null;S.challengeTriggered=false;S.scanVisibleUntil=0;S.pickMode='';S.settings={radiusKm:10,durationMin:60,headstartMin:5,center:null,mode:'radius',area:null};S.areaTab='radius';clearAreaBoundary();S.startAt=0;S.chaseAt=0;S.endAt=0;S.anonTokens.clear();S.hunterTokens.clear();S.lastRunnerById.clear();S.lastHunterById.clear();S.camo.clear();S.runnerMarkers.clear();S.aliases={};connection('OFFLINE');updateMapDecor();setScreen('homeScreen')}
   const labLabels={'headstart':'Runner-Vorsprung','start':'Jagdbeginn','hunter-release':'Hunter-Freigabe','ping':'GPS-Ping','radar':'Hunter-Radar','bonus':'Bonusziel nach einem Drittel','reward':'Bonus gesichert','stealth':'Tarnung','capture':'Fang bestätigt','end':'Spielende','warning':'Regelwarnung','preview':'Intro','countdown':'Countdown','join':'Spieler verbunden','wheel-win':'Glücksrad-Gewinner','tap':'Tastenton','pending':'Beitrittsanfrage','wheel-tick':'Glücksrad-Tick','reaction':'Reaktion','gps':'GPS-Signal','mock':'Mock-Signal','reveal-end':'Live-Reveal endet'};
   function labButtons(id,kinds,action){
     const container=$(id);container.replaceChildren();
     for(const kind of kinds){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=labLabels[kind]||kind;b.onclick=()=>{if(lab.active){audioContext();action(kind)}};container.append(b)}
   }
-  function openLab(){
+  function openLab(guided=false){
     // No game-state, GPS, or peer connection is created by the local tester.
     if(S.approved||S.joining||S.peer||S.gpsWanted||!$('homeScreen').classList.contains('active'))return;
-    lab.active=true;lab.vehicleSince=0;lab.vehicleUsed=0;$('joinCode').value='';
-    setScreen('labScreen');connection('LOKALER TEST',true);audioContext();
+    lab.active=true;lab.guided=guided;lab.lesson=0;lab.vehicleSince=0;lab.vehicleUsed=0;
+    if(!guided)$('joinCode').value='';
+    $('labScreen').classList.toggle('guided',guided);
+    $('practiceGuide').hidden=!guided;
+    $('labTitle').textContent=guided?'Deine Proberunde':'Mission Control';
+    $('labIntro').textContent=guided?'Spiele eine kurze Runde mit fiktiven Teams. Du bestimmst das Tempo.':'Alle Tests laufen nur auf diesem Gerät. Keine echte Lobby, kein GPS, keine Nachrichten an Mitspieler.';
+    $('labExit').textContent=guided?'Zur Startseite':'Testraum verlassen';
+    setScreen('labScreen');connection(guided?'PROBERUNDE':'LOKALER TEST',true);audioContext();
     labSetDistance(null);$('labEventStatus').textContent='Bereit zum Testen.';
     labButtons('labEvents',['headstart','start','hunter-release','ping','radar','bonus','reward','stealth','warning','end','join','pending','wheel-win','gps','mock','capture','reveal-end'],kind=>{
       $('labEventStatus').textContent=labLabels[kind];
@@ -2757,9 +3153,39 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
     labButtons('labVoices',Object.keys(VOICE_FILES),kind=>voiceCue(kind,true));
     const reactions=$('labEmoji');reactions.replaceChildren();
     for(const emoji of REACTIONS){const b=document.createElement('button');b.type='button';b.textContent=emoji;b.onclick=()=>{if(lab.active){showReaction(emoji);cue('reaction',{force:true})}};reactions.append(b)}
-    simReset();$('nsSearch').value='';nsSearch();labTick();
+    simReset();$('nsSearch').value='';nsSearch();
+    if(guided){sim.role=S.preferredRole;sim.gps=sim.role==='runner';renderPractice()}
+    labTick();
   }
 
+  function renderPractice(){
+    const runner=sim.role==='runner';
+    const lessons=[
+      ['Dein Team steht bereit',runner?'Du spielst als Runner. In einer echten Runde brauchst du GPS. Hier ist dein Standort simuliert.':'Du spielst als Hunter. In einer echten Runde ist dein GPS freiwillig.','Vorsprung starten'],
+      ['Die Runner haben Vorsprung',runner?'Die Runner dürfen losgehen. Auf der Testkarte siehst du deinen eigenen Punkt.':'Die Hunter warten am Startpunkt. Spule vor, um die Jagd zu beginnen.','Zur Jagd vorspulen'],
+      ['Die Jagd beginnt',runner?'Bei freiwilligem Hunter-GPS gibt es alle zwölf Minuten einen kurzen Radar-Snapshot.':'Alle fünf Minuten erscheint der zuletzt freigegebene GPS-Punkt eines Runners.','Erstes Signal ansehen'],
+      [runner?'Ein Hunter-Signal':'Ein Runner-Ping',runner?'Der blaue Punkt ist eine einzelne Messung. In einer echten Runde verschwindet er nach 60 Sekunden.':'Der orange Punkt zeigt, wo ein Runner bei der Messung war. Ein Fang zählt erst mit seiner Bestätigung.','Runde abschließen'],
+      ['Proberunde geschafft','In der echten Lobby teilt der Host die Teams ein und legt das Spielfeld fest. Mit dem Raumcode können deine Freunde beitreten.','Zur Startseite']
+    ];
+    const [title,detail,action]=lessons[lab.lesson];
+    $('practiceStep').textContent='Schritt '+(lab.lesson+1)+' von '+lessons.length;
+    $('practiceTitle').textContent=title;$('practiceText').textContent=detail;$('practiceNext').textContent=action;
+    simRender();
+  }
+  $('practiceNext').onclick=()=>{
+    if(!lab.active||!lab.guided)return;
+    if(lab.lesson===4){closeLab();return}
+    lab.lesson++;
+    if(lab.lesson===1)simAction('start');
+    if(lab.lesson===2)simAction('release');
+    if(lab.lesson===3){
+      const runner=sim.role==='runner';
+      sim.remaining-=runner?SCAN_MS/1000:PING_MS/1000;
+      simAction(runner?'radar':'ping');
+    }
+    if(lab.lesson===4)simAction('end');
+    renderPractice();
+  };
   const sim={};
   const simActions={
     lobby:[['join','Beitrittsanfrage'],['wheel','Glücksrad-Auslosung'],['assign','Teams zuweisen'],['copy','Raumcode anzeigen'],['start','Runde starten']],
@@ -2832,7 +3258,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
       case 'warning':simCue('warning','Regelwarnung');break;
     }simRender();
   }
-  function simTick(){if(!lab.active)return;const t=Date.now();if(sim.until&&t>=sim.until){sim.effect='';sim.until=0}if(['Vorsprung','Jagd'].includes(sim.phase)&&t-sim.timer>=1000){const delta=Math.floor((t-sim.timer)/1000);sim.remaining=Math.max(0,sim.remaining-delta);sim.timer+=delta*1000;if(!sim.remaining){if(sim.phase==='Vorsprung')simAction('release');else simAction('end')}}else if(!['Vorsprung','Jagd'].includes(sim.phase))sim.timer=t;simRender()}
+  function simTick(){if(!lab.active||lab.guided)return;const t=Date.now();if(sim.until&&t>=sim.until){sim.effect='';sim.until=0}if(['Vorsprung','Jagd'].includes(sim.phase)&&t-sim.timer>=1000){const delta=Math.floor((t-sim.timer)/1000);sim.remaining=Math.max(0,sim.remaining-delta);sim.timer+=delta*1000;if(!sim.remaining){if(sim.phase==='Vorsprung')simAction('release');else simAction('end')}}else if(!['Vorsprung','Jagd'].includes(sim.phase))sim.timer=t;simRender()}
   $('nsRole').onclick=e=>{const b=e.target.closest('[data-role]');if(lab.active&&b){sim.role=b.dataset.role;simLog('Rollenperspektive',b.textContent);simRender();duelLabShow()}};
   $('nsTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(lab.active&&b){sim.tab=b.dataset.tab;simControls()}};
   $('nsReset').onclick=()=>{if(lab.active)simReset()};$('nsClear').onclick=()=>$('nsLog').replaceChildren();
@@ -2887,9 +3313,9 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   }
   function closeLab(){
     closeArcPopup();arcPopupSeen.delete('duelLab');
-    if(!lab.active)return;labStopPlayback();lab.active=false;lab.meters=null;lab.vehicleSince=0;lab.vehicleUsed=0;
+    if(!lab.active)return;const guided=lab.guided;labStopPlayback();lab.active=false;lab.guided=false;lab.meters=null;lab.vehicleSince=0;lab.vehicleUsed=0;
     S.activityEvents=[];$('catchFeed').innerHTML='<p>Noch keine Meldungen.</p>';$('labReactions').replaceChildren();$('notifications').replaceChildren();
-    toggleFxPanel(false);proximityClear();FX.last.clear();connection('OFFLINE');setScreen('homeScreen');
+    toggleFxPanel(false);proximityClear();FX.last.clear();connection('OFFLINE');setScreen('homeScreen');$(guided?'practiceBtn':'joinCode').focus({preventScroll:true});
   }
   $('labAudio').onclick=()=>{if(lab.active)toggleFxPanel(true)};
   $('labExit').onclick=closeLab;
@@ -2900,17 +3326,66 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   $('labActions').onclick=e=>{const b=e.target.closest('[data-lab-action]');if(b)labAction(b.dataset.labAction)};
   $('labMocks').onclick=e=>{const b=e.target.closest('[data-lab-mock]');if(lab.active&&b)playMockSound(b.dataset.labMock)};
   $('labSilence').onclick=()=>{if(lab.active)labStopPlayback()};
-  function confirmExit(){ask('Spiel verlassen?','Deine Verbindung wird geschlossen und die GPS-Freigabe gestoppt.',[{label:'Verlassen',kind:'danger',fn:reset},{label:'Bleiben',kind:'primary'}])}
+  function confirmExit(){ask(S.host?'Raum für alle schließen?':'Raum verlassen?',S.host?'Du bist der Host. Wenn du gehst, verlieren alle die Verbindung zu diesem Raum.':'Deine Verbindung wird geschlossen und die GPS-Freigabe gestoppt.',[{label:'Verlassen',kind:'danger',fn:reset},{label:'Bleiben',kind:'primary'}])}
   // Main layout: one Leaflet map is moved between lobby and game to preserve layers.
   const wrap=document.createElement('div');wrap.className='mapwrap';wrap.id='mapWrap';wrap.innerHTML='<div id="map" class="map"></div><div class="map-badge" id="mapStatus">SPIELGEBIET</div><button type="button" id="mapStyleToggle" class="map-style-toggle" aria-label="Kartenstil wechseln" title="Kartenstil wechseln">▧ Helle Karte</button><div class="map-hint" id="mapHint"></div>';
   $('mapDock').append(wrap);
   $('mapStyleToggle').onclick=toggleMapStyle;
-  $('resumeBtn').onclick=resumeRoom;renderResume();$('voiceRecord').onclick=toggleVoice;window.addEventListener('online',()=>{if(S.approved&&!S.host&&!S.conn?.open){S.reconnectAt=Date.now();reconnectTick()}});$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('privacyConsent').onchange=()=>{if(!$('privacyConsent').checked)stopGPS()};
-  $('prefHunter').onclick=()=>{cue('tap');S.preferredRole='hunter';$('prefHunter').classList.add('selected');$('prefRunner').classList.remove('selected')};
-  $('prefRunner').onclick=()=>{cue('tap');S.preferredRole='runner';$('prefRunner').classList.add('selected');$('prefHunter').classList.remove('selected')};
-  $('joinCode').oninput=e=>e.target.value=normalizeJoinCode(e.target.value);
-  $('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinRoom()}});
-  $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(S.roomCode);notify('Code kopiert',S.roomCode)}catch{ask('Raumcode',`Teile diesen Code: ${S.roomCode}`,[{label:'Okay',kind:'primary'}])}};
+  $('resumeBtn').onclick=resumeRoom;renderResume();
+  $('voiceRecord').onclick=toggleVoice;
+  window.addEventListener('online',()=>{if(S.approved&&!S.host&&!S.conn?.open){S.reconnectAt=Date.now();reconnectTick()}});
+  $('createFields').onsubmit=event=>{event.preventDefault();createRoom()};
+  $('joinFields').onsubmit=event=>{event.preventDefault();joinRoom()};
+  $('modeJoin').onclick=()=>chooseMode(false);
+  $('modeCreate').onclick=()=>chooseMode(true);
+  $('privacyConsent').onchange=()=>{if(!$('privacyConsent').checked)stopGPS()};
+  $('prefHunter').onclick=()=>{cue('tap');choosePreference('hunter')};
+  $('prefRunner').onclick=()=>{cue('tap');choosePreference('runner')};
+  $('myName').oninput=()=>clearFieldError('myName','nameError');
+  $('joinCode').oninput=e=>{e.target.value=normalizeJoinCode(e.target.value);clearFieldError('joinCode','joinError')};
+  $('createRoomName').oninput=()=>clearFieldError('joinCode','joinError');
+  $('playEntry').onclick=()=>{
+    const field=!clean($('myName').value,20)?$('myName'):$('createFields').hidden?$('joinCode'):$('createRoomName');
+    field.focus({preventScroll:true});field.scrollIntoView({block:'center'});
+  };
+  $('practiceBtn').onclick=()=>openLab(true);
+  function readInvitation(){
+    if(S.joining||!$('homeScreen').classList.contains('active'))return;
+    const code=new URLSearchParams(location.hash.slice(1)).get('raum')?.toUpperCase();
+    if(/^[A-HJ-NP-Z2-9]{4}$/.test(code||'')){chooseMode(false);$('joinCode').value=code}
+  }
+  readInvitation();window.addEventListener('hashchange',readInvitation);
+  $('copyCode').onclick=async()=>{
+    try{await navigator.clipboard.writeText(S.roomCode);notify('Code kopiert',S.roomCode)}
+    catch{ask('Raumcode',S.roomCode,[{label:'Schließen',kind:'primary'}])}
+  };
+  $('inviteBtn').onclick=async()=>{
+    if(!S.approved||!S.roomCode)return;
+    const url=new URL(location.pathname,location.origin);
+    url.hash='raum='+S.roomCode;
+    if(navigator.share){
+      try{await navigator.share({title:'NIGHTSHIFT',text:'Spiel mit in '+S.roomName+' · Code '+S.roomCode,url:url.href});return}
+      catch(error){if(error.name==='AbortError')return}
+    }
+    try{await navigator.clipboard.writeText(url.href);notify('Einladungslink kopiert','Beim Öffnen ist der Raumcode schon eingetragen.')}
+    catch{
+      const input=document.createElement('input');input.className='field';input.readOnly=true;input.value=url.href;
+      input.setAttribute('aria-label','Einladungslink zum Kopieren');
+      ask('Einladungslink','Kopiere den Link für deine Mitspieler.',[{label:'Schließen',kind:'primary'}],input);
+      input.select();
+    }
+  };
+  $('setupNext').onclick=()=>{
+    const target=$($('setupNext').dataset.target);
+    if(!target)return;
+    if(target.id==='inviteBtn'){target.click();return}
+    if(target.id==='pickCenter'||target.id==='pickChallenge'){
+      target.click();$('map').focus({preventScroll:true});$('mapWrap').scrollIntoView({block:'center'});return;
+    }
+    if(target.id==='gpsBtnLobby'&&!S.gpsWanted){target.click();return}
+    target.focus({preventScroll:true});target.scrollIntoView({block:'center'});
+  };
+  $('guestGps').onclick=toggleGPSControl;
   $('areaModeRadius').onclick=()=>setAreaMode('radius');$('areaModeAdmin').onclick=()=>setAreaMode('area');
   $('areaSearchBtn').onclick=searchAreas;$('areaSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchAreas()}});
   $('radiusRange').oninput=e=>{if(!S.host||S.phase!=='lobby')return;S.settings.radiusKm=Number(e.target.value);if(S.challengePoint&&S.settings.center&&dist(S.settings.center,S.challengePoint)>S.settings.radiusKm*1000){S.challengePoint=null;notify('Bonuspunkt gelöscht','Durch den neuen Radius liegt er außerhalb des Gebiets.')}renderAll();sync()};
@@ -2923,7 +3398,7 @@ html.ns-fx-off .arc-wheel,html.ns-fx-off .arc-card{transition:none!important}htm
   $('map').addEventListener('click',e=>{const btn=e.target.closest?.('[data-alias]');if(btn&&myRole()==='hunter')openAlias(clean(btn.dataset.alias,10))});$('centerOnMe').onclick=()=>{if(S.myLocation)S.map?.setView([S.myLocation.lat,S.myLocation.lng],15);else notify('Kein GPS','Bitte zuerst den Standort aktivieren.')};
   $('startGame').onclick=()=>ask('Jagd starten?',`Vorsprung ${S.settings.headstartMin} min · Jagd ${S.settings.durationMin} min · Gebiet: ${isAreaMode()?S.settings.area?.name:S.settings.radiusKm+' km Umkreis'}. GPS-Akkusparmodus: Runner-Pings alle 5 Minuten, Hunter-Radar freiwillig, keine Live-Nähe-Warnung. Sind alle bereit?`,[{label:'Jetzt starten',kind:'orange',fn:start},{label:'Zurück'}]);
   $('endGame').onclick=()=>ask('Spiel beenden?','Damit wird die Jagd für alle Spieler beendet. Standort-Pings stoppen.',[{label:'Für alle beenden',kind:'danger',fn:finish},{label:'Abbrechen'}]);
-  $('leaveLobby').onclick=confirmExit;$('exitGame').onclick=confirmExit;
+  $('leaveLobby').onclick=confirmExit;$('exitGame').onclick=confirmExit;$('summaryExit').onclick=reset;
   $('soundBtn').onclick=()=>{S.soundEnabled=!S.soundEnabled;proximityRender();if(!S.soundEnabled)stopVoices();saveFxPrefs();syncFxControls();if(S.soundEnabled)cue('join',{force:true})};
   $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.approved&&!S.host){if(!S.conn?.open){S.reconnectAt=Date.now();reconnectTick()}else hostSend({t:'link-ping',resume:true})}proximityRender();if(!document.hidden&&S.approved){S.map?.invalidateSize();if(S.phase==='playing'&&S.host)hostTick();notify('Willkommen zurück','Prüfe GPS-Verbindung und Timer. Hintergrundbetrieb ist nicht garantiert.')}});

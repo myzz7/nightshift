@@ -1,0 +1,115 @@
+/* Player-facing screens share the existing light and dark theme tokens. */
+[hidden] { display: none !important; }
+#homeScreen .hero {
+  color: #f7fbff;
+  background: linear-gradient(115deg, #0d1b32 10%, #173658 72%, #174e67);
+}
+#homeScreen .hero::after {
+  inset: -35% -8% -30% 43%;
+  background: repeating-radial-gradient(circle at 70% 50%, transparent 0 42px, #b5dfff29 43px 44px, transparent 45px 82px);
+}
+#homeScreen .hero h1 { margin: .2em 0; color: inherit; }
+#homeScreen .hero h1 span { color: #9cddf6; background: none; }
+#homeScreen .hero p { color: #e0ebf5; font-size: clamp(15px, 2vw, 18px); }
+#homeScreen .hero .eyebrow { color: #a7dbe9; }
+#homeScreen .hero .eyebrow::before { background: currentColor; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+#homeScreen .practice-entry { background: #193753; border-color: #9dc9e1; color: #eef9ff; }
+#homeScreen .play-entry {
+  color: #10243b;
+  background: #e4f6ff;
+  border-color: transparent;
+}
+#homeScreen .privacy-note { font-size: .84rem; }
+.home-grid > *, .game-pane { min-width: 0; }
+.mode-switch {
+  display: flex;
+  gap: 4px;
+  border: 1px solid var(--ns-edge);
+  border-radius: 15px;
+  background: var(--soft);
+  padding: 4px;
+  margin: 16px 0;
+}
+.mode-switch button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 7px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.mode-switch button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ns-accent);
+  border-color: var(--ns-edge);
+  box-shadow: 0 2px 6px #0e284319;
+}
+#homeScreen .field { font-size: 16px; }
+.room-input { letter-spacing: .14em; text-transform: uppercase; }
+.field[aria-invalid="true"] { border-color: var(--red); }
+.field-error { color: #a82f34; font-size: .86rem; margin: .5em 0; }
+html[data-theme="dark"] .field-error { color: #ffaaaa; }
+.rules-details { margin: 14px 0 0; }
+.rules-details summary { cursor: pointer; color: var(--fg); padding: 7px 0; font-size: .9rem; font-weight: 700; }
+.rules-details summary .pill { float: right; padding: 3px 9px; }
+.rules-details p { color: var(--muted); line-height: 1.55; font-size: .85rem; }
+.invite-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.ready-list { list-style: none; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 14px 0; padding: 0; }
+.ready-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  background: var(--soft);
+  border-radius: 11px;
+  padding: 8px 10px;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+.ready-list li::before {
+  content: "";
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 16px;
+}
+.ready-list li[data-ready="true"]::before { content: "✓"; color: white; background: #177351; border-color: #177351; }
+button.player-card { width: 100%; text-align: left; }
+#teamPanel, #lobbyMapPanel { scroll-margin-block: 12px; }
+.play-status { margin: 0 0 14px; color: var(--fg); font-weight: 600; }
+.game-nav { position: sticky; top: env(safe-area-inset-top, 0); z-index: 450; background: var(--soft); }
+.game-pane { scroll-margin-top: 64px; }
+#liveGame { padding-bottom: 48px; }
+#geoState[data-on="true"] { color: #17684d; }
+#geoState[data-on="false"] { color: var(--muted); }
+html[data-theme="dark"] #geoState[data-on="true"] { color: #9af2bb; }
+.round-summary h4 { margin: 24px 0 8px; font-size: 1.05rem; }
+.result-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 16px 0; }
+.result-stats > div { background: var(--soft); padding: 12px; border-radius: 13px; }
+.result-stats strong { display: block; font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+.result-stats span { font-size: .8rem; }
+.result-ranking { list-style: none; margin: 0; padding: 0; }
+.result-ranking li { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.result-ranking li > :first-child { color: var(--ns-accent); font-weight: 750; }
+.result-ranking small { display: block; color: var(--muted); }
+.result-ranking strong { overflow-wrap: anywhere; }
+#labScreen.guided > :not(.ns-lab-head):not(#nsScenario),
+#labScreen.guided #nsScenario > :not(.ns-map):not(.ns-metrics):not(#practiceGuide) { display: none; }
+#labScreen.guided .ns-metrics { margin-top: 0; }
+#labScreen.guided .ns-map { height: clamp(135px, 24dvh, 220px); }
+.practice-guide h3 { margin: .3em 0; font-size: 1.4rem; }
+.practice-guide p { margin: .4em 0 1em; }
+@media (max-width: 400px) {
+  .ready-list { grid-template-columns: 1fr; }
+  .invite-actions .btn { flex: 1; }
+}
