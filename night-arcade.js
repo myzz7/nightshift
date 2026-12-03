@@ -19,7 +19,7 @@ const pos=(x,y)=>({x,y,vx:0,vy:0});
 function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function create(type,t){
  if(!names[type])throw Error('Unknown Arcade game');
- const g={type,created:t,start:0,end:0,last:t,score:{hunter:0,runner:0},joined:new Map(),rate:new Map(),control:{},lastAction:{},board:{},finished:false};
+ const g={type,created:t,start:0,end:0,last:t,score:{hunter:0,runner:0},joined:new Map(),rate:new Map(),active:new Set(),control:{},lastAction:{},board:{},finished:false};
  const b=g.board;
  if(['hockey','football','pong','glutball'].includes(type)){
   b.p={hunter:pos(180,230),runner:pos(180,50)};b.ball=pos(180,140);b.ball.vx=85;b.ball.vy=125;
@@ -36,10 +36,10 @@ function create(type,t){
 function join(g,id,role,t){
  if(!roles.includes(role)||g.finished||t>=g.created+120000)return false;
  g.joined.set(id,role);
- if(!g.start&&roles.every(r=>[...g.joined.values()].includes(r))){g.start=t+3000;g.end=Math.min(g.created+120000,g.start+75000);g.last=t}
+ if(!g.start&&t<=g.created+105000&&roles.every(r=>[...g.joined.values()].includes(r))){g.start=t+3000;g.end=Math.min(g.created+120000,g.start+75000);g.last=t}
  return true;
 }
-function input(g,id,role,a,t){
+function inputImpl(g,id,role,a,t){
  if(g.finished||!g.start||t<g.start||t>=g.end||g.joined.get(id)!==role||!a||typeof a!=='object')return false;
  if(t-(g.rate.get(id)||0)<45)return false;g.rate.set(id,t);
  const b=g.board,kind=a.kind,x=a.x,y=a.y;
@@ -56,9 +56,9 @@ function input(g,id,role,a,t){
   const p=b.p[role],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<8)return false;
   const speed=clamp(d*4,90,430);p.vx=dx/d*speed;p.vy=dy/d*speed;b.moving=true;b.shotAt=t;b.hit=false;return true;
  }
- if(g.type==='breakout'){if(kind!=='move')return false;b.s[role].x=clamp(x/2,24,156);return true}
+ if(g.type==='breakout'){if(kind!=='move')return false;b.s[role].x=clamp(x-(role==='runner'?180:0),24,156);return true}
  if(g.type==='snake'){if(kind!=='dir'||!Number.isInteger(a.dx)||!Number.isInteger(a.dy)||Math.abs(a.dx)+Math.abs(a.dy)!==1)return false;const p=b.s[role];if(a.dx===-p.dir[0]&&a.dy===-p.dir[1])return false;p.next=[a.dx,a.dy];return true}
- if(g.type==='racer'){if(kind==='dir'&&Math.abs(a.dx)===1)b.s[role].lane=clamp(b.s[role].lane+a.dx,0,2);else if(kind==='move')b.s[role].lane=clamp(Math.floor(x/(W/3)),0,2);else return false;return true}
+ if(g.type==='racer'){if(kind==='dir'&&Number.isInteger(a.dx)&&Math.abs(a.dx)===1)b.s[role].lane=clamp(b.s[role].lane+a.dx,0,2);else if(kind==='move')b.s[role].lane=clamp(Math.floor((x-(role==='runner'?180:0))/60),0,2);else return false;return true}
  if(g.type==='target'){
   if(kind!=='tap'||t-(g.lastAction[role]||0)<180)return false;g.lastAction[role]=t;
   if(dist({x,y},b.target)>26)return false;g.score[role]++;Object.assign(b.target,{x:30+rand(301),y:30+rand(221),id:b.target.id+1});return true;
@@ -74,6 +74,7 @@ function input(g,id,role,a,t){
  }
  return false;
 }
+function input(g,id,role,a,t){const accepted=inputImpl(g,id,role,a,t);if(accepted)g.active.add(id);return accepted}
 function tick(g,t){
  if(g.finished)return;
  if(t>=g.created+120000||(g.end&&t>=g.end)){g.finished=true;return}
@@ -123,7 +124,7 @@ function view(g){
  if(g.type==='pairs')board.cards=board.cards.map((v,i)=>board.claimed[i]||board.open.includes(i)?v:null);
  return {type:g.type,start:g.start,end:g.end,created:g.created,score:{...g.score},board,teams:Object.fromEntries(roles.map(r=>[r,[...g.joined.values()].filter(x=>x===r).length])),finished:g.finished,clock:Date.now()};
 }
-function result(g){const h=g.score.hunter,n=g.score.runner;return !g.start||!roles.every(r=>[...g.joined.values()].includes(r))?'none':h>n?'hunter':n>h?'runner':'tie'}
+function result(g){if(!g.start||!roles.every(r=>[...g.joined.values()].includes(r)))return 'none';const played=roles.filter(r=>[...g.active].some(id=>g.joined.get(id)===r));if(!played.length)return 'none';if(played.length===1)return played[0];const h=g.score.hunter,n=g.score.runner;return h>n?'hunter':n>h?'runner':'tie'}
 function mount(container,round,role,send,read,canPlay){
  const wrap=document.createElement('div');wrap.className='na-game';container.append(wrap);
  const desc=document.createElement('p');desc.className='na-desc';desc.textContent=names[round.type][1]+' · Nur im sicheren Stand spielen.';wrap.append(desc);
@@ -137,7 +138,7 @@ function mount(container,round,role,send,read,canPlay){
  function mv(p){if(Date.now()-lastMove<65)return;lastMove=Date.now();dispatch({kind:'move',...p})}
  canvas.onpointerdown=e=>{if(!canPlay)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);down=point(e);drag=down;if(['hockey','pong','football','breakout','racer'].includes(round.type))mv(down);if(['target','rhythm','pairs'].includes(round.type))dispatch({kind:'tap',...down})};
  canvas.onpointermove=e=>{if(!down)return;drag=point(e);if(['hockey','pong','football','breakout','racer'].includes(round.type))mv(drag)};
- canvas.onpointerup=e=>{if(!down)return;const p=point(e),dx=p.x-down.x,dy=p.y-down.y;if(round.type==='glutball')dispatch({kind:'shoot',...p});if(round.type==='snake'&&Math.max(Math.abs(dx),Math.abs(dy))>10)dispatch({kind:'dir',dx:Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0,dy:Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0});down=drag=null};
+ canvas.onpointerup=e=>{if(!down)return;const p=point(e),dx=p.x-down.x,dy=p.y-down.y;if(round.type==='glutball'){const own=read()?.game?.board?.p?.[role];if(own&&Math.hypot(down.x-own.x,down.y-own.y)<45)dispatch({kind:'shoot',...p})}if(round.type==='snake'&&Math.max(Math.abs(dx),Math.abs(dy))>10)dispatch({kind:'dir',dx:Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0,dy:Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0});down=drag=null};
  canvas.onpointercancel=()=>{down=drag=null};
  function btn(label,a){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=()=>dispatch(a);if(canPlay)act.append(b)}
  if(['snake','racer'].includes(round.type)){for(const [label,dx,dy] of [['←',-1,0],['↑',0,-1],['↓',0,1],['→',1,0]])if(round.type==='snake'||dx)btn(label,{kind:'dir',dx,dy})}
@@ -149,7 +150,7 @@ function mount(container,round,role,send,read,canPlay){
  const line=(x,y,xx,yy,col='#334a63')=>{c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke()};
  function draw(){
   if(!wrap.isConnected)return;
-  const v=read(),g=v?.game;if(!g||v.id!==round.id){requestAnimationFrame(draw);return}
+  const v=read(),g=v?.game;if(!g||v.id!==round.id)return;
   const b=g.board,t=Date.now()+(g.offset||0),type=g.type;
   joinBtn.hidden=!!v.joined||g.finished||t>=g.created+120000;
   hud.textContent='Hunter '+g.score.hunter+' : '+g.score.runner+' Runner · '+(!g.start?'Warte auf beide Teams ('+g.teams.hunter+' / '+g.teams.runner+')':t<g.start?'Start in '+Math.ceil((g.start-t)/1000):Math.max(0,Math.ceil((g.end-t)/1000))+' s');
